@@ -61,6 +61,9 @@ def run_condition(
         else:
             result = paused.continue_after_pause()
         packet = None
+    elif not snapshot.paused:
+        result = paused._finalize()
+        packet = None
     else:
         packet = make_handoff(method, snapshot, length, model=model)
         result = resume_with_handoff(
@@ -70,6 +73,10 @@ def run_condition(
             get_environment(),
         )
     result.info = _result_info(snapshot, packet, method, length)
+    if method is not HandoffMethod.BASELINE and not snapshot.paused:
+        result.info["handoff_note"] = (
+            "Agent 1 ended before proposing a database write, so no handoff was sent."
+        )
     try:
         result.reward_info = _score(result, task)
     except Exception as exc:
