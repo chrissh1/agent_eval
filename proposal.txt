@@ -1,0 +1,50 @@
+Preserving User Instructions Across AI Agent Handoffs
+
+Problem and Research Questions
+AI agents are increasingly used to complete tasks that involve multiple steps. In some systems, one agent starts a task and passes it to another agent to finish, providing a summary of what has already occurred. However, important user instructions can be lost during this process. For example, a customer may ask to exchange two items while keeping their shipping address unchanged. If the handoff summary only mentions the exchange, the second agent may forget the shipping instruction or exchange only one item. Our project will study how variations of sharing information between AI agents affect their ability to remember and follow user instructions.
+
+We aim to answer two main questions:
+Which handoff method is most effective at preserving important user instructions and helping the second agent complete the task correctly?
+How does limiting the length of a handoff affect accuracy, efficiency, and cost?
+
+Related Work
+Previous research has shown that AI agents can lose important information when transferring tasks. Sun et al. [1] study how requirements can become weaker during agent handoffs. Wang et al. [2] examine how summaries can preserve facts while losing important rules, especially those related to privacy. Cemri et al. [3] identify common reasons why multi-agent systems fail, including communication problems and failures to verify information. 
+
+Building on this research, we will compare different handoff methods and examine how they affect the second agent's actions. We will use τ-bench [4], an existing benchmark for evaluating AI agents on customer-service tasks, and modify its setup to include agent handoffs.
+
+Dataset and Experimental Design
+We will use retail customer-service tasks from the official τ-bench repository [5], which provides task scenarios, store data, policies, tools, and a simulated customer. We will generate conversations by running agents against the simulator rather than collecting real customer data. We plan to use approximately 10 tasks for development and up to 40 separate tasks for evaluation, selecting tasks with identifiable user constraints. We will record the repository 
+version and task IDs for reproducibility.
+
+For each task, Agent 1 will gather information from the simulated customer and available tools. We will pause it before its first database-changing action and save the conversation and environment state. Each handoff method will transform the same saved history into information for Agent 2, which will attempt to complete the request using identical policies and tools.
+We will record handoff text, subsequent actions, task outcomes, and token usage. Two members will annotate important user instructions and assess whether they survive the handoff and are followed during execution. Another member will independently review a subset of annotations for consistency.
+
+Approaches and Evaluation
+We will compare three methods of transferring information between agents:
+Full conversation: Agent 2 receives the entire conversation history, including the customer's instructions and earlier interactions.
+Written summary: Agent 2 receives a shorter paragraph summarizing the customer's request and relevant details.
+Structured summary: Agent 2 receives information organized into specific fields, including the customer's goal, important instructions, confirmed details, completed steps, and remaining actions.
+
+We will also test a baseline where the original agent continues the task without a handoff. For the two summary-based approaches, we will test two different length limits to understand how the amount of shared information affects performance. We will use the same AI model, tools, and instructions across experiments. We will evaluate each approach using three main metrics:
+Instruction retention: Important user instructions are correctly passed to Agent 2
+Instruction violations: Agent 2 ignoring or breaking an important user instruction
+Task success: Rate of Agent 2 successfully completing the request according to τ-bench
+
+We will also measure follow-up questions, tool calls, tokens used, and estimated API cost. To better understand failures, we will distinguish between instructions that are missing from the handoff, instructions that are changed or misunderstood, and instructions that are preserved but not followed. We plan to repeat each experiment three times to account for variation in AI responses, comparing results across the same tasks and examining common failure patterns.
+
+Implementation Plan and Work Division
+Nov. 3–15: set up τ-bench, implement the three handoff approaches, and prepare our evaluation tasks. Nov. 16–29: run experiments, collect results, and analyze errors. Nov. 30–Dec. 16: prepare our presentation, final report, and code. Each team member will be responsible for one approach: Member 1 will implement the full-conversation handoff, Member 2 will implement the written-summary handoff, and Member 3 will implement the structured-summary handoff. All members will collaborate on evaluation, result analysis, and writing.
+
+
+
+
+References
+[1] Yiheng Sun et al. 2026. When “Must” Becomes “Maybe”: Erosion of Workflow Constraints in LLM Agent Handoffs.arXiv:2608.24569, v2.
+
+[2] Yian Wang et al. 2026. Facts Without Rules: Boundary Metadata Collapse in Multi-Agent LLM Handoffs. Findings of EMNLP.
+
+[3] Mert Cemri et al. 2025. Why Do Multi-Agent LLM Systems Fail? NeurIPS.
+
+[4] Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik Narasimhan. 2024. τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045.
+
+[5] Sierra Research. τ-bench code and data repository. https://github.com/sierra-research/tau2-bench. Accessed November 2, 2026.

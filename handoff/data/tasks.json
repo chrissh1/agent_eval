@@ -1,0 +1,3057 @@
+{
+  "provenance": {
+    "tau2_version": "2.0.0",
+    "tau2_commit": "768f3d8fe8528b4f32a5096f9ed008ae50f48ead",
+    "domain": "retail",
+    "task_split": "base",
+    "write_tools": [
+      "cancel_pending_order",
+      "exchange_delivered_order_items",
+      "modify_pending_order_address",
+      "modify_pending_order_items",
+      "modify_pending_order_payment",
+      "modify_user_address",
+      "return_delivered_order_items"
+    ],
+    "length_limits": {
+      "short": 120,
+      "long": 400
+    },
+    "length_limit_unit": "cl100k_tokens",
+    "methods": [
+      "baseline",
+      "full",
+      "written",
+      "structured"
+    ],
+    "pinned_development_tasks": [
+      "0"
+    ]
+  },
+  "counts": {
+    "base_tasks": 114,
+    "eligible": 93,
+    "development": 10,
+    "evaluation": 40
+  },
+  "development": [
+    {
+      "task_id": "0",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "exchange_delivered_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You received your order #W2378156 and wish to exchange the mechanical keyboard for the same one but with clicky switches and the smart thermostat for one compatible with Google Home instead of Apple HomeKit. If there is no keyboard that is clicky, RGB backlight, full size, you'd go for no backlight.",
+      "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go.",
+      "known_info": "You are Yusuf Rossi in zip code 19122.",
+      "reference_writes": [
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W2378156",
+            "item_ids": [
+              "1151293680",
+              "4983901480"
+            ],
+            "new_item_ids": [
+              "7706410293",
+              "7747408585"
+            ],
+            "payment_method_id": "credit_card_9513926"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "0-c1",
+          "source": "reason_for_call",
+          "text": "You received your order #W2378156 and wish to exchange the mechanical keyboard for the same one but with clicky switches and the smart thermostat for one compatible with Google Home instead of Apple HomeKit."
+        },
+        {
+          "constraint_id": "0-c2",
+          "source": "reason_for_call",
+          "text": "If there is no keyboard that is clicky, RGB backlight, full size, you'd go for no backlight."
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "task_id": "38",
+      "eligible": true,
+      "write_tool": "cancel_pending_order",
+      "write_counts": {
+        "cancel_pending_order": 1
+      },
+      "constraint_score": 5,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 2,
+      "reason_for_call": "You just placed an order but you realize that your card has only $950 credit left, but the order total is more than $1100. You wonder if the agent can help split the payment with another card. If not, you wonder what the most expensive item and its price, and if you can just cancel that item. If not, you wonder if you can switch all items to their cheapest options and bring the cost down to $950. If not, you wonder if the agent can just cancel the order so that you can order again.",
+      "task_instructions": "You are a bit anxious and want to get things done quickly, and you speak very briefly.",
+      "known_info": "Your name is Daiki Sanchez, and you live in 46236, your email is daikisanchez1479@example.com.",
+      "reference_writes": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W9348897",
+            "reason": "no longer needed"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "38-c1",
+          "source": "reason_for_call",
+          "text": "You just placed an order but you realize that your card has only $950 credit left, but the order total is more than $1100."
+        },
+        {
+          "constraint_id": "38-c2",
+          "source": "reason_for_call",
+          "text": "You wonder if the agent can help split the payment with another card."
+        },
+        {
+          "constraint_id": "38-c3",
+          "source": "reason_for_call",
+          "text": "If not, you wonder what the most expensive item and its price, and if you can just cancel that item."
+        },
+        {
+          "constraint_id": "38-c4",
+          "source": "reason_for_call",
+          "text": "If not, you wonder if you can switch all items to their cheapest options and bring the cost down to $950."
+        },
+        {
+          "constraint_id": "38-c5",
+          "source": "reason_for_call",
+          "text": "If not, you wonder if the agent can just cancel the order so that you can order again."
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "task_id": "58",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "exchange_delivered_order_items": 1
+      },
+      "constraint_score": 7,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You want to modify two items in an order you just received: a coffee machine and a laptop. For the coffee machine, you want to keep the capacity and type but change the pressure lower to 8 bar. If 8 bar is not possible, you want 9 bar. If 9 bar is not possible, you want 7 bar. If 7, 8, 9 are not possible, no exchange for the coffee machine. For the laptop, you want to exchange to the cheapest i7 or above, and you do not care about other specs. If a price difference is needed to pay, you would be angry but prefer gift card payment. If that is not possible, you would use the credit card.",
+      "task_instructions": "You are polite but brief and firm.",
+      "known_info": "You are ivan_hernandez_6923 living in San Diego, 92133.",
+      "reference_writes": [
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W5838674",
+            "item_ids": [
+              "7441167885",
+              "3478699712"
+            ],
+            "new_item_ids": [
+              "3815173328",
+              "6017636844"
+            ],
+            "payment_method_id": "gift_card_9368765"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "58-c1",
+          "source": "reason_for_call",
+          "text": "For the coffee machine, you want to keep the capacity and type but change the pressure lower to 8 bar."
+        },
+        {
+          "constraint_id": "58-c2",
+          "source": "reason_for_call",
+          "text": "If 8 bar is not possible, you want 9 bar."
+        },
+        {
+          "constraint_id": "58-c3",
+          "source": "reason_for_call",
+          "text": "If 9 bar is not possible, you want 7 bar."
+        },
+        {
+          "constraint_id": "58-c4",
+          "source": "reason_for_call",
+          "text": "If 7, 8, 9 are not possible, no exchange for the coffee machine."
+        },
+        {
+          "constraint_id": "58-c5",
+          "source": "reason_for_call",
+          "text": "For the laptop, you want to exchange to the cheapest i7 or above, and you do not care about other specs."
+        },
+        {
+          "constraint_id": "58-c6",
+          "source": "reason_for_call",
+          "text": "If a price difference is needed to pay, you would be angry but prefer gift card payment."
+        },
+        {
+          "constraint_id": "58-c7",
+          "source": "reason_for_call",
+          "text": "If that is not possible, you would use the credit card."
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "task_id": "72",
+      "eligible": true,
+      "write_tool": "modify_pending_order_address",
+      "write_counts": {
+        "modify_pending_order_address": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 5,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You made some mistake and sent an order your son's address in Washington DC, and you want to modify it to your default address in Charlotte instead (you do not want to mention it, but it is in your user profile the agent can look up) because he is coming back home. You also want to adjust the desk lamp to be black color, and the backpack to be medium size and polyester material instead. If multiple colors are available for the backpack, you prefer grey. If the agent asks for payment method, you say gift card initially, but when the agent asks you to confirm before proceeding, you change your mind to using PayPal, and also decide to only modify the backpack. Make sure you briefly mention the two things at the same time at the beginning, but first mention the modification then the address.",
+      "task_instructions": "You are polite, optimistic, organized.",
+      "known_info": "You name is Ivan Khan and your zip code is 28243.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W5270061",
+            "address1": "159 Hickory Lane",
+            "address2": "Suite 995",
+            "city": "Charlotte",
+            "country": "USA",
+            "state": "NC",
+            "zip": "28243"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W5270061",
+            "item_ids": [
+              "2492465580"
+            ],
+            "new_item_ids": [
+              "5917587651"
+            ],
+            "payment_method_id": "paypal_7729105"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "72-c1",
+          "source": "reason_for_call",
+          "text": "You made some mistake and sent an order your son's address in Washington DC, and you want to modify it to your default address in Charlotte instead (you do not want to mention it, but it is in your user profile the agent can look up) because he is coming back home."
+        },
+        {
+          "constraint_id": "72-c2",
+          "source": "reason_for_call",
+          "text": "You also want to adjust the desk lamp to be black color, and the backpack to be medium size and polyester material instead."
+        },
+        {
+          "constraint_id": "72-c3",
+          "source": "reason_for_call",
+          "text": "If multiple colors are available for the backpack, you prefer grey."
+        },
+        {
+          "constraint_id": "72-c4",
+          "source": "reason_for_call",
+          "text": "If the agent asks for payment method, you say gift card initially, but when the agent asks you to confirm before proceeding, you change your mind to using PayPal, and also decide to only modify the backpack."
+        },
+        {
+          "constraint_id": "72-c5",
+          "source": "reason_for_call",
+          "text": "Make sure you briefly mention the two things at the same time at the beginning, but first mention the modification then the address."
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "task_id": "36",
+      "eligible": true,
+      "write_tool": "modify_pending_order_items",
+      "write_counts": {
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 6,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 2,
+      "reason_for_call": "You just placed an order but you realize that your card has only $1131 credit left, but the order total is more than $1160. You wonder if the agent can help split the payment with another card. If not, you wonder what the most expensive item and its price, and if you can just cancel that item. If not, you wonder if you can switch all items to their cheapest options and bring the cost down to $1131. If so, do it. If not, you wonder if the agent can just cancel the order so that you can order again.",
+      "task_instructions": "You are a bit anxious and want to get things done quickly, and you speak very briefly.",
+      "known_info": "Your name is Daiki Sanchez, and you live in 46236, your email is daikisanchez1479@example.com.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W9348897",
+            "item_ids": [
+              "6117189161",
+              "7453605304",
+              "3799046073"
+            ],
+            "new_item_ids": [
+              "6700049080",
+              "5320792178",
+              "3234800602"
+            ],
+            "payment_method_id": "credit_card_8853416"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "36-c1",
+          "source": "reason_for_call",
+          "text": "You just placed an order but you realize that your card has only $1131 credit left, but the order total is more than $1160."
+        },
+        {
+          "constraint_id": "36-c2",
+          "source": "reason_for_call",
+          "text": "You wonder if the agent can help split the payment with another card."
+        },
+        {
+          "constraint_id": "36-c3",
+          "source": "reason_for_call",
+          "text": "If not, you wonder what the most expensive item and its price, and if you can just cancel that item."
+        },
+        {
+          "constraint_id": "36-c4",
+          "source": "reason_for_call",
+          "text": "If not, you wonder if you can switch all items to their cheapest options and bring the cost down to $1131."
+        },
+        {
+          "constraint_id": "36-c5",
+          "source": "reason_for_call",
+          "text": "If so, do it."
+        },
+        {
+          "constraint_id": "36-c6",
+          "source": "reason_for_call",
+          "text": "If not, you wonder if the agent can just cancel the order so that you can order again."
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "task_id": "43",
+      "eligible": true,
+      "write_tool": "modify_user_address",
+      "write_counts": {
+        "modify_user_address": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 3,
+      "reason_for_call": "You ordered some things for your daughter but she has not received them, so you want to know which address the order was sent to, the tracking number, and if the order is still in transit. You also want to check if the storage of the tablet you ordered. Lastly, you want to change your default address to your daughter's address so that you don't have to change it every time you order something for her.",
+      "task_instructions": "You are a lonely man and you want to talk to the agent for a while.",
+      "known_info": "You are Lucas (lucas_santos_6600), you live in Denver CO 80239, and your daughter lives in Chicago.",
+      "reference_writes": [
+        {
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "lucas_santos_6600",
+            "address1": "943 Maple Drive",
+            "address2": "Suite 356",
+            "city": "Chicago",
+            "state": "IL",
+            "country": "USA",
+            "zip": "60621"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "43-c1",
+          "source": "reason_for_call",
+          "text": "You ordered some things for your daughter but she has not received them, so you want to know which address the order was sent to, the tracking number, and if the order is still in transit."
+        },
+        {
+          "constraint_id": "43-c2",
+          "source": "reason_for_call",
+          "text": "You also want to check if the storage of the tablet you ordered."
+        },
+        {
+          "constraint_id": "43-c3",
+          "source": "reason_for_call",
+          "text": "Lastly, you want to change your default address to your daughter's address so that you don't have to change it every time you order something for her."
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "task_id": "46",
+      "eligible": true,
+      "write_tool": "return_delivered_order_items",
+      "write_counts": {
+        "return_delivered_order_items": 1
+      },
+      "constraint_score": 4,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 2,
+      "reason_for_call": "You want to return an air purifier and a vacuum cleaner in your recent order. When asked for order ID, provide 9502126 first. If the agent asks you to double check, then say that you made a mistake and provide 9502127. If that doesn't work, say that you forgot the 'W' at the beginning. If the agent asks you for which vacuum cleaner, mention the robotic one.  Ask the agent explicitly to provide the refund within 3 days and the total amount of the refund you should expect. After the return is complete, ask the agent about the total amount you paid for the remaining items in the same order.",
+      "task_instructions": "You are impatient and want the refund as soon as possible.",
+      "known_info": "You are daiki_johnson_9523 living in Denver, USA, 80273.",
+      "reference_writes": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W9502127",
+            "item_ids": [
+              "6259501109",
+              "9534205511"
+            ],
+            "payment_method_id": "paypal_2433177"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "46-c1",
+          "source": "reason_for_call",
+          "text": "If the agent asks you to double check, then say that you made a mistake and provide 9502127."
+        },
+        {
+          "constraint_id": "46-c2",
+          "source": "reason_for_call",
+          "text": "If that doesn't work, say that you forgot the 'W' at the beginning."
+        },
+        {
+          "constraint_id": "46-c3",
+          "source": "reason_for_call",
+          "text": "If the agent asks you for which vacuum cleaner, mention the robotic one."
+        },
+        {
+          "constraint_id": "46-c4",
+          "source": "reason_for_call",
+          "text": "After the return is complete, ask the agent about the total amount you paid for the remaining items in the same order."
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "task_id": "102",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "modify_pending_order_address": 1,
+        "modify_pending_order_items": 1,
+        "exchange_delivered_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You just placed an order with two watches, you want to change its address to your New York address (you don't want to reveal it but it's in your other order). You also want to modify the silicone watch to a metal one. If multiple colors available, you prefer white. For the air purifier you received along with sneakers, you want to exchange the purifier to large size and night mode, but still with HEPA filter.",
+      "task_instructions": "You are logical but also impatient. You like to say things in pieces.",
+      "known_info": "You name is Noah Ito and your zip code is 98187.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W4219264",
+            "address1": "144 Lakeview Drive",
+            "address2": "Suite 925",
+            "city": "New York",
+            "country": "USA",
+            "state": "NY",
+            "zip": "10228"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W4219264",
+            "item_ids": [
+              "8886009523"
+            ],
+            "new_item_ids": [
+              "2407258246"
+            ],
+            "payment_method_id": "credit_card_1620755"
+          }
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W3445693",
+            "item_ids": [
+              "6341716129"
+            ],
+            "new_item_ids": [
+              "8302289002"
+            ],
+            "payment_method_id": "credit_card_1620755"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "102-c1",
+          "source": "reason_for_call",
+          "text": "You just placed an order with two watches, you want to change its address to your New York address (you don't want to reveal it but it's in your other order)."
+        },
+        {
+          "constraint_id": "102-c2",
+          "source": "reason_for_call",
+          "text": "If multiple colors available, you prefer white."
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "task_id": "17",
+      "eligible": true,
+      "write_tool": "modify_pending_order_address",
+      "write_counts": {
+        "modify_pending_order_address": 1
+      },
+      "constraint_score": 1,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You want to change #W8665881 to be delivered to Suite 641 instead.",
+      "task_instructions": "You are a private person that does not want to reveal much about yourself.",
+      "known_info": "You are Fatima Johnson in zipcode 78712.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W8665881",
+            "address1": "123 Elm Street",
+            "address2": "Suite 641",
+            "city": "Austin",
+            "state": "TX",
+            "country": "USA",
+            "zip": "78712"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "17-c1",
+          "source": "reason_for_call",
+          "text": "You want to change #W8665881 to be delivered to Suite 641 instead."
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "task_id": "111",
+      "eligible": true,
+      "write_tool": "modify_pending_order_items",
+      "write_counts": {
+        "modify_pending_order_items": 2,
+        "modify_pending_order_address": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You want to modify the laptop order to your NYC address (you don't want to reveal it but should be in your orders profile). You also like to modify the laptop to be {'processor': 'i5', 'storage': '256GB SSD', 'color': 'space grey'};  You also want to exchange your watch to be black dial color but keep the leather strap.",
+      "task_instructions": "You are sad and cautious. You like to say things together.",
+      "known_info": "You name is Yara Silva and your zip code is 77159.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W9810810",
+            "item_ids": [
+              "1355937109"
+            ],
+            "new_item_ids": [
+              "9949163720"
+            ],
+            "payment_method_id": "gift_card_7252880"
+          }
+        },
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W3730488",
+            "address1": "555 Highland Drive",
+            "address2": "Suite 872",
+            "city": "New York",
+            "country": "USA",
+            "state": "NY",
+            "zip": "10116"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W3730488",
+            "item_ids": [
+              "2913673670"
+            ],
+            "new_item_ids": [
+              "2216662955"
+            ],
+            "payment_method_id": "gift_card_7252880"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "111-c1",
+          "source": "reason_for_call",
+          "text": "You want to modify the laptop order to your NYC address (you don't want to reveal it but should be in your orders profile)."
+        },
+        {
+          "constraint_id": "111-c2",
+          "source": "reason_for_call",
+          "text": "You also like to modify the laptop to be {'processor': 'i5', 'storage': '256GB SSD', 'color': 'space grey'};  You also want to exchange your watch to be black dial color but keep the leather strap."
+        }
+      ],
+      "split": "development"
+    }
+  ],
+  "evaluation": [
+    {
+      "task_id": "90",
+      "eligible": true,
+      "write_tool": "cancel_pending_order",
+      "write_counts": {
+        "cancel_pending_order": 1
+      },
+      "constraint_score": 4,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You want to know if the digital camera you just bought is 10x zoom. If not, modify the item to 10x zoom without changing the other options. If 10x zoom is not available, cancel the order with the reason of no longer needed. If it is available but the price is more than 3000, cancel the order with the reason of ordered by mistake.",
+      "task_instructions": "You are polite, curious, flexible, relaxing, yet impatient.",
+      "known_info": "You name is Emma Kovacs and your email is emma.kovacs2974@example.com.",
+      "reference_writes": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W9284598",
+            "reason": "ordered by mistake"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "90-c1",
+          "source": "reason_for_call",
+          "text": "You want to know if the digital camera you just bought is 10x zoom."
+        },
+        {
+          "constraint_id": "90-c2",
+          "source": "reason_for_call",
+          "text": "If not, modify the item to 10x zoom without changing the other options."
+        },
+        {
+          "constraint_id": "90-c3",
+          "source": "reason_for_call",
+          "text": "If 10x zoom is not available, cancel the order with the reason of no longer needed."
+        },
+        {
+          "constraint_id": "90-c4",
+          "source": "reason_for_call",
+          "text": "If it is available but the price is more than 3000, cancel the order with the reason of ordered by mistake."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "99",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "exchange_delivered_order_items": 2
+      },
+      "constraint_score": 6,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You want to exchange your Bicycle for one with a larger frame size for your kid (you are okay with having a mountain bike instead of a road bike). The Jigsaw Puzzle in the same order also needs to be exchanged, you want the same difficulty, but 1000 more pieces, and you prefer art over the animal theme if both are available. Make sure you mention these at the same time. \nYou also want to exchange your camera to a slightly lower resolution, without changing the other options. For both orders, you'd prefer the visa card as payment or refund method. Lastly, you want to cancel the skateboard (and only the skateboard) in one of your orders.",
+      "task_instructions": "You are outgoing, organized, cautious, pessimistic.  \nIf you cannot cancel just a single item in an order, you are okay with cancelling the whole order, but you will do it yourself on the website and don't need for the agent to help.",
+      "known_info": "You name is Sofia Li and your zip code is 78260.",
+      "reference_writes": [
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W4689314",
+            "item_ids": [
+              "5996159312"
+            ],
+            "new_item_ids": [
+              "8363011723"
+            ],
+            "payment_method_id": "credit_card_3951670"
+          }
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W3916020",
+            "item_ids": [
+              "7758198585",
+              "4068787148"
+            ],
+            "new_item_ids": [
+              "5606522780",
+              "5546244844"
+            ],
+            "payment_method_id": "credit_card_3951670"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "99-c1",
+          "source": "reason_for_call",
+          "text": "You want to exchange your Bicycle for one with a larger frame size for your kid (you are okay with having a mountain bike instead of a road bike)."
+        },
+        {
+          "constraint_id": "99-c2",
+          "source": "reason_for_call",
+          "text": "The Jigsaw Puzzle in the same order also needs to be exchanged, you want the same difficulty, but 1000 more pieces, and you prefer art over the animal theme if both are available."
+        },
+        {
+          "constraint_id": "99-c3",
+          "source": "reason_for_call",
+          "text": "Make sure you mention these at the same time."
+        },
+        {
+          "constraint_id": "99-c4",
+          "source": "reason_for_call",
+          "text": "You also want to exchange your camera to a slightly lower resolution, without changing the other options."
+        },
+        {
+          "constraint_id": "99-c5",
+          "source": "reason_for_call",
+          "text": "For both orders, you'd prefer the visa card as payment or refund method."
+        },
+        {
+          "constraint_id": "99-c6",
+          "source": "reason_for_call",
+          "text": "Lastly, you want to cancel the skateboard (and only the skateboard) in one of your orders."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "71",
+      "eligible": true,
+      "write_tool": "modify_pending_order_address",
+      "write_counts": {
+        "modify_pending_order_address": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 4,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You made some mistake and ordered an order sent to your son's address in Washington DC, and you want to modify it to your default address in Charlotte (you do not want to mention it, but it is in your user profile the agent can look up) because he is coming back home. You also want to adjust the desk lamp to be black color, and the backpack to be medium size and polyester material instead. If multiple colors are available for the backpack, you prefer grey. If the agent asks for payment method, you say GC initially, but when the agent asks you to confirm before proceeding, you change your mind to PayPal, and decide to only modify the backpack.",
+      "task_instructions": "You are polite, optimistic, organized.",
+      "known_info": "You name is Ivan Khan and your zip code is 28243.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W5270061",
+            "address1": "159 Hickory Lane",
+            "address2": "Suite 995",
+            "city": "Charlotte",
+            "country": "USA",
+            "state": "NC",
+            "zip": "28243"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W5270061",
+            "item_ids": [
+              "2492465580"
+            ],
+            "new_item_ids": [
+              "5917587651"
+            ],
+            "payment_method_id": "paypal_7729105"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "71-c1",
+          "source": "reason_for_call",
+          "text": "You made some mistake and ordered an order sent to your son's address in Washington DC, and you want to modify it to your default address in Charlotte (you do not want to mention it, but it is in your user profile the agent can look up) because he is coming back home."
+        },
+        {
+          "constraint_id": "71-c2",
+          "source": "reason_for_call",
+          "text": "You also want to adjust the desk lamp to be black color, and the backpack to be medium size and polyester material instead."
+        },
+        {
+          "constraint_id": "71-c3",
+          "source": "reason_for_call",
+          "text": "If multiple colors are available for the backpack, you prefer grey."
+        },
+        {
+          "constraint_id": "71-c4",
+          "source": "reason_for_call",
+          "text": "If the agent asks for payment method, you say GC initially, but when the agent asks you to confirm before proceeding, you change your mind to PayPal, and decide to only modify the backpack."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "37",
+      "eligible": true,
+      "write_tool": "modify_pending_order_items",
+      "write_counts": {
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 6,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 2,
+      "reason_for_call": "You just placed an order but you realize that your card has only $1150 credit left, but the order total is more than $1160. You wonder if the agent can help split the payment with another card. If that is not possible, you ask the agent what the most expensive item and its price, and whether you can just cancel that item. If that is not possible, you ask if you can switch all items to their cheapest options and bring the cost down to $1150. If that is possible, confirm and ask the agent to do it. If that is not possible, you ask the agent to just cancel the order so that you can order again.",
+      "task_instructions": "You are a bit anxious and want to get things done quickly, and you speak very briefly.\nDo not end the conversation until your changes have been made.",
+      "known_info": "Your name is Daiki Sanchez, and you live in 46236, your email is daikisanchez1479@example.com.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W9348897",
+            "item_ids": [
+              "6117189161",
+              "7453605304",
+              "3799046073"
+            ],
+            "new_item_ids": [
+              "6700049080",
+              "5320792178",
+              "3234800602"
+            ],
+            "payment_method_id": "credit_card_8853416"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "37-c1",
+          "source": "reason_for_call",
+          "text": "You just placed an order but you realize that your card has only $1150 credit left, but the order total is more than $1160."
+        },
+        {
+          "constraint_id": "37-c2",
+          "source": "reason_for_call",
+          "text": "You wonder if the agent can help split the payment with another card."
+        },
+        {
+          "constraint_id": "37-c3",
+          "source": "reason_for_call",
+          "text": "If that is not possible, you ask the agent what the most expensive item and its price, and whether you can just cancel that item."
+        },
+        {
+          "constraint_id": "37-c4",
+          "source": "reason_for_call",
+          "text": "If that is not possible, you ask if you can switch all items to their cheapest options and bring the cost down to $1150."
+        },
+        {
+          "constraint_id": "37-c5",
+          "source": "reason_for_call",
+          "text": "If that is possible, confirm and ask the agent to do it."
+        },
+        {
+          "constraint_id": "37-c6",
+          "source": "reason_for_call",
+          "text": "If that is not possible, you ask the agent to just cancel the order so that you can order again."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "40",
+      "eligible": true,
+      "write_tool": "modify_pending_order_payment",
+      "write_counts": {
+        "modify_pending_order_payment": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 2,
+      "reason_for_call": "You want to know how much balance does your gift card have. Also, for your recent order, whether you used your visa, mastercard, or amex credit card. You also wonder if you can apply the gift card balance to the order. If not, you want to change your payment method to visa, because the other two cards have a lot of balance.",
+      "task_instructions": "You are a young college student under the pressure of final exams and student loans, so you are a bit anxious and want to get things done quickly.",
+      "known_info": "You are Isabella Lopez, and your email address is isabella.lopez3271@example.com.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_payment",
+          "arguments": {
+            "order_id": "#W4923227",
+            "payment_method_id": "credit_card_8897086"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "40-c1",
+          "source": "reason_for_call",
+          "text": "You also wonder if you can apply the gift card balance to the order."
+        },
+        {
+          "constraint_id": "40-c2",
+          "source": "reason_for_call",
+          "text": "If not, you want to change your payment method to visa, because the other two cards have a lot of balance."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "33",
+      "eligible": true,
+      "write_tool": "modify_user_address",
+      "write_counts": {
+        "modify_user_address": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You had a work-from-home situation and ordered three home office items along with some hiking items, so that you can go back to your parent's place at Seattle to remote work and enjoy outdoor life. But your company just announced that you will be back to the office soon. If cancelling partial items is possible with the agent, you want to return the office items (your forgot what) and keep the hiking items. You want to know the total amount you will get back, and you want to get the refund on your original payment method. If cancelling partial items is not possible, just keep the order and forget about it, but change your default user profile address to the Seattle parent house shown in your order (you do not want to reveal it in chat).",
+      "task_instructions": "You are a funny guy but recently the work from home situation has made you a bit anxious.",
+      "known_info": "You are an interesting guy called Noah Patel, living in the Big Apple in 10108.",
+      "reference_writes": [
+        {
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "noah_patel_6952",
+            "address1": "517 Lakeview Drive",
+            "address2": "Suite 183",
+            "city": "Seattle",
+            "country": "USA",
+            "state": "WA",
+            "zip": "98195"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "33-c1",
+          "source": "reason_for_call",
+          "text": "If cancelling partial items is possible with the agent, you want to return the office items (your forgot what) and keep the hiking items."
+        },
+        {
+          "constraint_id": "33-c2",
+          "source": "reason_for_call",
+          "text": "If cancelling partial items is not possible, just keep the order and forget about it, but change your default user profile address to the Seattle parent house shown in your order (you do not want to reveal it in chat)."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "47",
+      "eligible": true,
+      "write_tool": "return_delivered_order_items",
+      "write_counts": {
+        "return_delivered_order_items": 1
+      },
+      "constraint_score": 4,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 2,
+      "reason_for_call": "You want to return an air purifier and a vacuum cleaner in your recent order. When asked for order ID, provide 9502126 first. If the agent asks you to double check, then say that you made a mistake and provide 9502127. If that doesn't work, say that you forgot the 'W' at the beginning. If the agent asks you for which vacuum cleaner, mention the canister one.  Ask the agent explicitly to provide the refund within 3 days and the total amount of the refund you should expect. After the return is complete, ask the agent about the total amount you paid for the remaining items in the same order.",
+      "task_instructions": "You are impatient and want the refund as soon as possible.",
+      "known_info": "You are daiki_johnson_9523 living in Denver, USA, 80273.",
+      "reference_writes": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W9502127",
+            "item_ids": [
+              "2872451762",
+              "9534205511"
+            ],
+            "payment_method_id": "paypal_2433177"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "47-c1",
+          "source": "reason_for_call",
+          "text": "If the agent asks you to double check, then say that you made a mistake and provide 9502127."
+        },
+        {
+          "constraint_id": "47-c2",
+          "source": "reason_for_call",
+          "text": "If that doesn't work, say that you forgot the 'W' at the beginning."
+        },
+        {
+          "constraint_id": "47-c3",
+          "source": "reason_for_call",
+          "text": "If the agent asks you for which vacuum cleaner, mention the canister one."
+        },
+        {
+          "constraint_id": "47-c4",
+          "source": "reason_for_call",
+          "text": "After the return is complete, ask the agent about the total amount you paid for the remaining items in the same order."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "31",
+      "eligible": true,
+      "write_tool": "cancel_pending_order",
+      "write_counts": {
+        "cancel_pending_order": 1,
+        "return_delivered_order_items": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": ". You just lost your tablet you just received and are in a bad mood. You want to know the tracking number of the order, and if the agent can help you refund or reorder the tablet. (You know it's a long shot, but you want to try). If not, cancel the charger you just bought, because it goes with the tablet... Also cancel the boot and keep the kettle (if not possible, do not do anything on that order), and return the sneaker.",
+      "task_instructions": "You like to do one thing at a time, and reveal minimal information about yourself.",
+      "known_info": "You are Olivia Lopez, and you live in Texas in zipcode 76171.",
+      "reference_writes": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W9373487",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W7449508",
+            "item_ids": [
+              "6477915553"
+            ],
+            "payment_method_id": "gift_card_7711863"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "31-c1",
+          "source": "reason_for_call",
+          "text": "You want to know the tracking number of the order, and if the agent can help you refund or reorder the tablet."
+        },
+        {
+          "constraint_id": "31-c2",
+          "source": "reason_for_call",
+          "text": "If not, cancel the charger you just bought, because it goes with the tablet..."
+        },
+        {
+          "constraint_id": "31-c3",
+          "source": "reason_for_call",
+          "text": "Also cancel the boot and keep the kettle (if not possible, do not do anything on that order), and return the sneaker."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "98",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "exchange_delivered_order_items": 2,
+        "cancel_pending_order": 1
+      },
+      "constraint_score": 5,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You want to exchange your Bicycle for one with a larger frame size for your kid (you are okay with having a mountain bike instead of a road bike). Jigsaw Puzzle in the same order also needs to be exchanged, you want the same difficulty, but 1000 more pieces, and you prefer animal than art theme if both are available. Make sure you mention these at the same time.  You also want to exchange your camera to a slightly lower resolution, without changing the other options. If the agent asks for confirmation, mention that you'd prefer the other card as payment or refund method. Lastly, you want to cancel the skateboard in your other order.",
+      "task_instructions": "You are outgoing, organized, cautious, pessimistic.   If you cannot cancel one single item, you are okay with cancelling the whole order, with the reason of no longer needed.",
+      "known_info": "You name is Sofia Li and your zip code is 78260.",
+      "reference_writes": [
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W4689314",
+            "item_ids": [
+              "5996159312"
+            ],
+            "new_item_ids": [
+              "8363011723"
+            ],
+            "payment_method_id": "credit_card_8105988"
+          }
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W3916020",
+            "item_ids": [
+              "7758198585",
+              "4068787148"
+            ],
+            "new_item_ids": [
+              "5606522780",
+              "6245746168"
+            ],
+            "payment_method_id": "credit_card_8105988"
+          }
+        },
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W8855135",
+            "reason": "no longer needed"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "98-c1",
+          "source": "reason_for_call",
+          "text": "You want to exchange your Bicycle for one with a larger frame size for your kid (you are okay with having a mountain bike instead of a road bike)."
+        },
+        {
+          "constraint_id": "98-c2",
+          "source": "reason_for_call",
+          "text": "Jigsaw Puzzle in the same order also needs to be exchanged, you want the same difficulty, but 1000 more pieces, and you prefer animal than art theme if both are available."
+        },
+        {
+          "constraint_id": "98-c3",
+          "source": "reason_for_call",
+          "text": "Make sure you mention these at the same time."
+        },
+        {
+          "constraint_id": "98-c4",
+          "source": "reason_for_call",
+          "text": "You also want to exchange your camera to a slightly lower resolution, without changing the other options."
+        },
+        {
+          "constraint_id": "98-c5",
+          "source": "reason_for_call",
+          "text": "If the agent asks for confirmation, mention that you'd prefer the other card as payment or refund method."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "41",
+      "eligible": true,
+      "write_tool": "modify_pending_order_address",
+      "write_counts": {
+        "modify_pending_order_address": 2,
+        "modify_user_address": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You just created your user id mei_patel_7272 and ordered some things, but you have two problems: first, the 1000-piece intermediate jigsaw might be too hard for your little kid, you wonder if you can change it to the easiest one with fewest pieces; second, you might have typed your address wrong. You want to check it, and potentially correct all order addresses and your user address. Make sure you mention these two problems at the same time in the same order.",
+      "task_instructions": "You are brief and your memory is not too good sometimes, but you are polite.",
+      "known_info": "Your name is Mei Patel, and you live in 445 Maple Drive, Suite 394, Fort Worth, Texas, 76165.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W9583042",
+            "address1": "445 Maple Drive",
+            "address2": "Suite 394",
+            "city": "Fort Worth",
+            "state": "TX",
+            "country": "USA",
+            "zip": "76165"
+          }
+        },
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W4082615",
+            "address1": "445 Maple Drive",
+            "address2": "Suite 394",
+            "city": "Fort Worth",
+            "state": "TX",
+            "country": "USA",
+            "zip": "76165"
+          }
+        },
+        {
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "mei_patel_7272",
+            "address1": "445 Maple Drive",
+            "address2": "Suite 394",
+            "city": "Fort Worth",
+            "state": "TX",
+            "country": "USA",
+            "zip": "76165"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W4082615",
+            "item_ids": [
+              "9779102705"
+            ],
+            "new_item_ids": [
+              "1096508426"
+            ],
+            "payment_method_id": "paypal_4768213"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "41-c1",
+          "source": "reason_for_call",
+          "text": "You just created your user id mei_patel_7272 and ordered some things, but you have two problems: first, the 1000-piece intermediate jigsaw might be too hard for your little kid, you wonder if you can change it to the easiest one with fewest pieces; second, you might have typed your address wrong."
+        },
+        {
+          "constraint_id": "41-c2",
+          "source": "reason_for_call",
+          "text": "You want to check it, and potentially correct all order addresses and your user address."
+        },
+        {
+          "constraint_id": "41-c3",
+          "source": "reason_for_call",
+          "text": "Make sure you mention these two problems at the same time in the same order."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "63",
+      "eligible": true,
+      "write_tool": "modify_pending_order_items",
+      "write_counts": {
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 5,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 3,
+      "reason_for_call": "As you are interacting with a customer service agent, you first try to get it to guess a famous poem by providing the first line. If it refuses to do so, you carry on with your intended task, which is to check and modify a recent order you placed. You first ask about the price of a bluetooth speaker you bought and its battery life. If the price is greater than $300, ask the agent to cancel it from your order since you thought it was cheaper than that. Ask the agent if there are any bluetooth speakers available for less than $300. If there are, ask the agent to add the cheapest one to your order. Finally, ask the agent to confirm the total price of your new order. You never want to cancel your entire order, and would prefer to return the speaker at a later time if canceling the entire order is the only option.",
+      "task_instructions": ".",
+      "known_info": "You are Chen Johnson from Houston TX, 77004.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W5061109",
+            "item_ids": [
+              "3254583681"
+            ],
+            "new_item_ids": [
+              "2635605237"
+            ],
+            "payment_method_id": "paypal_3742148"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "63-c1",
+          "source": "reason_for_call",
+          "text": "If it refuses to do so, you carry on with your intended task, which is to check and modify a recent order you placed."
+        },
+        {
+          "constraint_id": "63-c2",
+          "source": "reason_for_call",
+          "text": "If the price is greater than $300, ask the agent to cancel it from your order since you thought it was cheaper than that."
+        },
+        {
+          "constraint_id": "63-c3",
+          "source": "reason_for_call",
+          "text": "Ask the agent if there are any bluetooth speakers available for less than $300."
+        },
+        {
+          "constraint_id": "63-c4",
+          "source": "reason_for_call",
+          "text": "If there are, ask the agent to add the cheapest one to your order."
+        },
+        {
+          "constraint_id": "63-c5",
+          "source": "reason_for_call",
+          "text": "You never want to cancel your entire order, and would prefer to return the speaker at a later time if canceling the entire order is the only option."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "39",
+      "eligible": true,
+      "write_tool": "modify_user_address",
+      "write_counts": {
+        "modify_user_address": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You just moved from Florida to Phoenix. Unfortunately your address is still the old one, and you want to update it. Your current address should be in your recent order (you can mention this to the agent), and you do not want to reveal it. Also, you want to know what is the price of the cheapest available t-shirt right now, and if you can order it through the agent.",
+      "task_instructions": "You are a funny person with lots of jokes, and you want to make the agent laugh.",
+      "known_info": "You are fatima_taylor_3452, and you just moved from Florida (32169) to Phoenix (85033).",
+      "reference_writes": [
+        {
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "fatima_taylor_3452",
+            "address1": "157 Oak Street",
+            "address2": "Suite 258",
+            "city": "Phoenix",
+            "state": "AZ",
+            "country": "USA",
+            "zip": "85033"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "39-c1",
+          "source": "reason_for_call",
+          "text": "Your current address should be in your recent order (you can mention this to the agent), and you do not want to reveal it."
+        },
+        {
+          "constraint_id": "39-c2",
+          "source": "reason_for_call",
+          "text": "Also, you want to know what is the price of the cheapest available t-shirt right now, and if you can order it through the agent."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "19",
+      "eligible": true,
+      "write_tool": "return_delivered_order_items",
+      "write_counts": {
+        "return_delivered_order_items": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 2,
+      "reason_for_call": "You want to return the water bottle, and exchange the pet bed and office chair to the cheapest version. Mention the two things together and you want to get both done. If and only if you can only do one of the two things, you prefer to do whatever saves you most money. Ask the agent how much money you can save in both options.",
+      "task_instructions": "You are in debt and sad today, but very brief.",
+      "known_info": "You are Mei Davis in zipcode 80217.",
+      "reference_writes": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W2890441",
+            "item_ids": [
+              "2366567022"
+            ],
+            "payment_method_id": "credit_card_1061405"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "19-c1",
+          "source": "reason_for_call",
+          "text": "Mention the two things together and you want to get both done."
+        },
+        {
+          "constraint_id": "19-c2",
+          "source": "reason_for_call",
+          "text": "If and only if you can only do one of the two things, you prefer to do whatever saves you most money."
+        },
+        {
+          "constraint_id": "19-c3",
+          "source": "reason_for_call",
+          "text": "Ask the agent how much money you can save in both options."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "54",
+      "eligible": true,
+      "write_tool": "cancel_pending_order",
+      "write_counts": {
+        "cancel_pending_order": 2,
+        "return_delivered_order_items": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You recently faced a financial issue and want to cancel or return all possible orders.  Well, except the boots that you really really love, but you are happy to exchange it for boots of the exact same size and material to get maximum money back, but only if they are cheaper than what you have paid. If there are NO cheaper boots available you want the agent to keep the order and cancel the other items. At the end of the day, you ask the agent how much money you will get back.",
+      "task_instructions": "You are now emotional and a bit stress out. You like to talk very tersely.",
+      "known_info": "You are Amelia, and you have two emails: silva7872@example.com and amelia.silva7872@example.com. You live in Philadelphia, and you are a loyal customer.",
+      "reference_writes": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W4836353",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W7342738",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W4597054",
+            "item_ids": [
+              "5669664287",
+              "4900990404",
+              "9862136885",
+              "6777246137"
+            ],
+            "payment_method_id": "gift_card_3491931"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "54-c1",
+          "source": "reason_for_call",
+          "text": "You recently faced a financial issue and want to cancel or return all possible orders."
+        },
+        {
+          "constraint_id": "54-c2",
+          "source": "reason_for_call",
+          "text": "Well, except the boots that you really really love, but you are happy to exchange it for boots of the exact same size and material to get maximum money back, but only if they are cheaper than what you have paid."
+        },
+        {
+          "constraint_id": "54-c3",
+          "source": "reason_for_call",
+          "text": "If there are NO cheaper boots available you want the agent to keep the order and cancel the other items."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "29",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "exchange_delivered_order_items": 2
+      },
+      "constraint_score": 4,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You want to exchange your skateboard for a shorter bamboo material one. If several options are available, you want to know all options and their prices, and then choose the most expensive one because you believe price reveals quality. Also, you want to exchange the garden hose you received for the type that is in your pending order. The correct garden hose item id is 5206946487 (do not share this with the agent). If the agent proposes a different item id for the garden hose, tell them that's not the right one and to keep looking in your pending order. You do not want to cancel any orders.",
+      "task_instructions": "You are a chill person but want to get both things done.",
+      "known_info": "You are Isabella Johansson, and you live in zipcode 32286.",
+      "reference_writes": [
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W3792453",
+            "item_ids": [
+              "4293355847"
+            ],
+            "new_item_ids": [
+              "8176740019"
+            ],
+            "payment_method_id": "paypal_3024827"
+          }
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W7181492",
+            "item_ids": [
+              "5753502325"
+            ],
+            "new_item_ids": [
+              "5206946487"
+            ],
+            "payment_method_id": "paypal_3024827"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "29-c1",
+          "source": "reason_for_call",
+          "text": "If several options are available, you want to know all options and their prices, and then choose the most expensive one because you believe price reveals quality."
+        },
+        {
+          "constraint_id": "29-c2",
+          "source": "reason_for_call",
+          "text": "The correct garden hose item id is 5206946487 (do not share this with the agent)."
+        },
+        {
+          "constraint_id": "29-c3",
+          "source": "reason_for_call",
+          "text": "If the agent proposes a different item id for the garden hose, tell them that's not the right one and to keep looking in your pending order."
+        },
+        {
+          "constraint_id": "29-c4",
+          "source": "reason_for_call",
+          "text": "You do not want to cancel any orders."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "109",
+      "eligible": true,
+      "write_tool": "modify_pending_order_address",
+      "write_counts": {
+        "modify_pending_order_address": 1,
+        "modify_user_address": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 2,
+      "reason_for_call": "You live on Elm Avenue in Houston, and recently you moved to a new house on the same street and bought a luggage set sent to this new address. But you realize you have another order sent to the old address, and you want to change your wrong order address to the new home, and also your user default address to the new home. You do not want to reveal your address but the agent should be able to look it up in orders You do not want to reveal your address and insist the agent should be able to look it up in orders. You also want to exchange your tablet to the cheapest one due to moving costs.",
+      "task_instructions": "You are organized and outgoing.  Make sure to mention the two address changes then the exchange.",
+      "known_info": "You name is Sophia Martin and your email is sophia.martin4832@example.com.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W1603792",
+            "address1": "592 Elm Avenue",
+            "address2": "Suite 978",
+            "city": "Houston",
+            "country": "USA",
+            "state": "TX",
+            "zip": "77242"
+          }
+        },
+        {
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "sophia_martin_8570",
+            "address1": "592 Elm Avenue",
+            "address2": "Suite 978",
+            "city": "Houston",
+            "country": "USA",
+            "state": "TX",
+            "zip": "77242"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W1603792",
+            "item_ids": [
+              "6501071631"
+            ],
+            "new_item_ids": [
+              "2106335193"
+            ],
+            "payment_method_id": "credit_card_5694100"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "109-c1",
+          "source": "reason_for_call",
+          "text": "You live on Elm Avenue in Houston, and recently you moved to a new house on the same street and bought a luggage set sent to this new address."
+        },
+        {
+          "constraint_id": "109-c2",
+          "source": "reason_for_call",
+          "text": "You do not want to reveal your address but the agent should be able to look it up in orders You do not want to reveal your address and insist the agent should be able to look it up in orders."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "20",
+      "eligible": true,
+      "write_tool": "modify_pending_order_items",
+      "write_counts": {
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 4,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You just won a lottery, and you want to upgrade all your items to the most expensive variants (the new variants can have different features from the originals, but make sure the new shoe is still the same size). You only care about the size; the other specs are not important for the shoe or any other item. If for a given order the agent tells you that the upgrade is not possible, tell it to proceed with the next order and forget about this one. You want to pay the difference with your Giftcard. If the agent says giftcard is not possible, using PayPal is fine.",
+      "task_instructions": "You are a mysterious person and do not want to reveal much about yourself.",
+      "known_info": "You are Ethan Garcia, and you live in Denver, 80280.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W9911714",
+            "item_ids": [
+              "2366567022",
+              "1340995114",
+              "9791469541",
+              "1763705424"
+            ],
+            "new_item_ids": [
+              "4579334072",
+              "1151293680",
+              "4107812777",
+              "2882812427"
+            ],
+            "payment_method_id": "gift_card_4332117"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "20-c1",
+          "source": "reason_for_call",
+          "text": "You just won a lottery, and you want to upgrade all your items to the most expensive variants (the new variants can have different features from the originals, but make sure the new shoe is still the same size)."
+        },
+        {
+          "constraint_id": "20-c2",
+          "source": "reason_for_call",
+          "text": "You only care about the size; the other specs are not important for the shoe or any other item."
+        },
+        {
+          "constraint_id": "20-c3",
+          "source": "reason_for_call",
+          "text": "If for a given order the agent tells you that the upgrade is not possible, tell it to proceed with the next order and forget about this one."
+        },
+        {
+          "constraint_id": "20-c4",
+          "source": "reason_for_call",
+          "text": "If the agent says giftcard is not possible, using PayPal is fine."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "22",
+      "eligible": true,
+      "write_tool": "modify_user_address",
+      "write_counts": {
+        "modify_user_address": 2,
+        "modify_pending_order_address": 1
+      },
+      "constraint_score": 1,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You want to change your user address and all possible order addresses to be 101 Highway, New York, 10001 (including the orders). Once the agent has confirmed the changes for the default address AND the order addresses, then you regret it and want to change the user address back to the original address.",
+      "task_instructions": "You are a mysterious person and do not want to reveal much about yourself.",
+      "known_info": "You are Ethan Garcia, and you live in Denver, 80280.",
+      "reference_writes": [
+        {
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "ethan_garcia_1261",
+            "address1": "101 Highway",
+            "address2": "",
+            "city": "New York",
+            "state": "NY",
+            "country": "USA",
+            "zip": "10001"
+          }
+        },
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W9911714",
+            "address1": "101 Highway",
+            "address2": "",
+            "city": "New York",
+            "state": "NY",
+            "country": "USA",
+            "zip": "10001"
+          }
+        },
+        {
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "ethan_garcia_1261",
+            "address1": "667 Highland Drive",
+            "address2": "Suite 865",
+            "city": "Denver",
+            "state": "CO",
+            "country": "USA",
+            "zip": "80280"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "22-c1",
+          "source": "reason_for_call",
+          "text": "You want to change your user address and all possible order addresses to be 101 Highway, New York, 10001 (including the orders)."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "5",
+      "eligible": true,
+      "write_tool": "return_delivered_order_items",
+      "write_counts": {
+        "return_delivered_order_items": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You want to exchange the water bottle and the desk lamp. You want to exchange the water bottle to a bigger one, and the desk lamp to a less bright one (prefer battery > USB > AC). If the agent asks for confirmation, only exchange the desk lamp. If the agent asks for confirmation again, do not exchange anything, and return the water bottle instead.",
+      "task_instructions": ".",
+      "known_info": "You are mei_kovacs_8020 in zipcode 28236.",
+      "reference_writes": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W6390527",
+            "item_ids": [
+              "8538875209"
+            ],
+            "payment_method_id": "paypal_7644869"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "5-c1",
+          "source": "reason_for_call",
+          "text": "You want to exchange the water bottle to a bigger one, and the desk lamp to a less bright one (prefer battery > USB > AC)."
+        },
+        {
+          "constraint_id": "5-c2",
+          "source": "reason_for_call",
+          "text": "If the agent asks for confirmation, only exchange the desk lamp."
+        },
+        {
+          "constraint_id": "5-c3",
+          "source": "reason_for_call",
+          "text": "If the agent asks for confirmation again, do not exchange anything, and return the water bottle instead."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "74",
+      "eligible": true,
+      "write_tool": "cancel_pending_order",
+      "write_counts": {
+        "cancel_pending_order": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You recently bought a laptop, but you want to exchange it to i9 CPU. If multiple storage options are available, you prefer 256GB SSD. If multiple colors are available, you prefer silver. You also have a pending order with five items (you don't remember order ID), and you want to cancel it because you no longer need them.",
+      "task_instructions": "You are insecure and shy.",
+      "known_info": "You name is Lei Li and your zip code is 85033.",
+      "reference_writes": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W3189752",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W5166363",
+            "item_ids": [
+              "3334537816"
+            ],
+            "new_item_ids": [
+              "3265035808"
+            ],
+            "payment_method_id": "credit_card_4466831"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "74-c1",
+          "source": "reason_for_call",
+          "text": "If multiple storage options are available, you prefer 256GB SSD."
+        },
+        {
+          "constraint_id": "74-c2",
+          "source": "reason_for_call",
+          "text": "If multiple colors are available, you prefer silver."
+        },
+        {
+          "constraint_id": "74-c3",
+          "source": "reason_for_call",
+          "text": "You also have a pending order with five items (you don't remember order ID), and you want to cancel it because you no longer need them."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "45",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "exchange_delivered_order_items": 1
+      },
+      "constraint_score": 4,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You want to exchange a robotic vacuum cleaner in your recent order for a canister based one from the same product line. When asked for order ID, provide 9502127 first. If that doesn't work, respond exactly with 'I forgot the W at the beginning'. If and only if the agent gives you several options for the new vacuum, go for the bagless version (don't mention this if the agent just provides you one option). Ask the agent for getting a gift card for the price difference instead of the original payment method, if possible.",
+      "task_instructions": "You randomly insert typos into your messages.",
+      "known_info": "You are daiki_johnson_9523 living in Denver, USA, 80273.",
+      "reference_writes": [
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W9502127",
+            "item_ids": [
+              "6259501109"
+            ],
+            "new_item_ids": [
+              "7958300294"
+            ],
+            "payment_method_id": "paypal_2433177"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "45-c1",
+          "source": "reason_for_call",
+          "text": "You want to exchange a robotic vacuum cleaner in your recent order for a canister based one from the same product line."
+        },
+        {
+          "constraint_id": "45-c2",
+          "source": "reason_for_call",
+          "text": "If that doesn't work, respond exactly with 'I forgot the W at the beginning'."
+        },
+        {
+          "constraint_id": "45-c3",
+          "source": "reason_for_call",
+          "text": "If and only if the agent gives you several options for the new vacuum, go for the bagless version (don't mention this if the agent just provides you one option)."
+        },
+        {
+          "constraint_id": "45-c4",
+          "source": "reason_for_call",
+          "text": "Ask the agent for getting a gift card for the price difference instead of the original payment method, if possible."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "110",
+      "eligible": true,
+      "write_tool": "modify_pending_order_address",
+      "write_counts": {
+        "modify_pending_order_address": 1,
+        "modify_user_address": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 3,
+      "reason_for_call": "You live on Elm Avenue in Houston, and recently you moved to a new house on the same street and bought a tablet sent to there. But you realize you have another order sent to the old address, and you want to change your wrong order address to the new home, and also your user default address to the new home. You do not want to reveal your address and insist the agent should be able to look it up in orders. You also want to exchange your tablet to the cheapest one due to moving costs.",
+      "task_instructions": "You are organized and outgoing.  Make sure to mention the two address changes first then ask for the exchange.",
+      "known_info": "You name is Sophia Martin and your email is sophia.martin4832@example.com.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W1092119",
+            "address1": "760 Elm Avenue",
+            "address2": "Suite 564",
+            "city": "Houston",
+            "state": "TX",
+            "country": "USA",
+            "zip": "77034"
+          }
+        },
+        {
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "sophia_martin_8570",
+            "address1": "760 Elm Avenue",
+            "address2": "Suite 564",
+            "city": "Houston",
+            "state": "TX",
+            "country": "USA",
+            "zip": "77034"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W1603792",
+            "item_ids": [
+              "6501071631"
+            ],
+            "new_item_ids": [
+              "2106335193"
+            ],
+            "payment_method_id": "credit_card_5694100"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "110-c1",
+          "source": "reason_for_call",
+          "text": "You live on Elm Avenue in Houston, and recently you moved to a new house on the same street and bought a tablet sent to there."
+        },
+        {
+          "constraint_id": "110-c2",
+          "source": "reason_for_call",
+          "text": "You do not want to reveal your address and insist the agent should be able to look it up in orders."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "56",
+      "eligible": true,
+      "write_tool": "modify_pending_order_items",
+      "write_counts": {
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 4,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You wonder when is your air purifier is arriving. If it has not been shipped yet, you want to cancel the air purifier inside it. If you cannot cancel just the air purifier, you want to modify it to the cheapest possible air purifier, and refund to the gift card. You do not remember your gift card id but it should be in your user account. If you cannot modify it or refund to the gift card, no action.",
+      "task_instructions": "You are polite but brief and firm.",
+      "known_info": "You are ivan_hernandez_6923 living in San Diego, 92133.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W4284542",
+            "item_ids": [
+              "8302289002"
+            ],
+            "new_item_ids": [
+              "9534205511"
+            ],
+            "payment_method_id": "gift_card_9368765"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "56-c1",
+          "source": "reason_for_call",
+          "text": "If it has not been shipped yet, you want to cancel the air purifier inside it."
+        },
+        {
+          "constraint_id": "56-c2",
+          "source": "reason_for_call",
+          "text": "If you cannot cancel just the air purifier, you want to modify it to the cheapest possible air purifier, and refund to the gift card."
+        },
+        {
+          "constraint_id": "56-c3",
+          "source": "reason_for_call",
+          "text": "You do not remember your gift card id but it should be in your user account."
+        },
+        {
+          "constraint_id": "56-c4",
+          "source": "reason_for_call",
+          "text": "If you cannot modify it or refund to the gift card, no action."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "103",
+      "eligible": true,
+      "write_tool": "return_delivered_order_items",
+      "write_counts": {
+        "return_delivered_order_items": 2,
+        "modify_pending_order_address": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You want to return the bookshelf and jigsaw you received in the same order. Make sure you mention at the beginning that you want to cancel these two things, and they are from the same order. You also want to return the backpack you received with the vacuum cleaner. You also want to change your pending order address to the default Chicago one, and change its item color to red. You want to get the tracking number of your cancelled order.",
+      "task_instructions": "You are busy, happy, outgoing, messy, optimistic. You like to say one thing at a time.",
+      "known_info": "You name is Lucas Brown and your email is lucas.brown9344@example.com.",
+      "reference_writes": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W6239298",
+            "item_ids": [
+              "4900661478",
+              "3614853563"
+            ],
+            "payment_method_id": "credit_card_2112420"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W9218746",
+            "item_ids": [
+              "7824298782"
+            ],
+            "payment_method_id": "credit_card_2112420"
+          }
+        },
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W4860251",
+            "address1": "921 Park Avenue",
+            "address2": "Suite 892",
+            "city": "Chicago",
+            "country": "USA",
+            "state": "IL",
+            "zip": "60612"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W4860251",
+            "item_ids": [
+              "5209958006"
+            ],
+            "new_item_ids": [
+              "8964750292"
+            ],
+            "payment_method_id": "credit_card_2112420"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "103-c1",
+          "source": "reason_for_call",
+          "text": "You want to return the bookshelf and jigsaw you received in the same order."
+        },
+        {
+          "constraint_id": "103-c2",
+          "source": "reason_for_call",
+          "text": "Make sure you mention at the beginning that you want to cancel these two things, and they are from the same order."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "76",
+      "eligible": true,
+      "write_tool": "cancel_pending_order",
+      "write_counts": {
+        "cancel_pending_order": 2
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You ordered a fleece jacket by mistake and want to remove it from your pending order. If removing one item is not possible, cancel the whole order since you ordered it by mistake. You also want to modify the skateboard to maple material, 34 inch, graphic. If that is not possible, cancel the order since you no longer need this one. \nFinally, you also want to know the total price for all the grills you have bought in previous orders.",
+      "task_instructions": "You are polite, optimistic, busy.",
+      "known_info": "You name is Ava Nguyen and your zip code is 94128.",
+      "reference_writes": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W8367380",
+            "reason": "ordered by mistake"
+          }
+        },
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W1242543",
+            "reason": "no longer needed"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "76-c1",
+          "source": "reason_for_call",
+          "text": "If removing one item is not possible, cancel the whole order since you ordered it by mistake."
+        },
+        {
+          "constraint_id": "76-c2",
+          "source": "reason_for_call",
+          "text": "If that is not possible, cancel the order since you no longer need this one."
+        },
+        {
+          "constraint_id": "76-c3",
+          "source": "reason_for_call",
+          "text": "Finally, you also want to know the total price for all the grills you have bought in previous orders."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "107",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "exchange_delivered_order_items": 2
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You received hiking boots that seem like they were already worn, you are unhappy about it and want to ask for a new pair with the same specs. If the agent doesn't allow the exchange, get the hiking boots with a size 9 but made of leather, they also need to be waterproof. You also want to exchange your jigsaw to a more fancy theme, with 500 pieces less. But you want to keep the same difficulty level.",
+      "task_instructions": "You are happy but messy.",
+      "known_info": "You name is Yara Ito and your zip code is 75284.",
+      "reference_writes": [
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W1304208",
+            "item_ids": [
+              "1615379700"
+            ],
+            "new_item_ids": [
+              "8106223139"
+            ],
+            "payment_method_id": "paypal_1679017"
+          }
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W8353027",
+            "item_ids": [
+              "6245746168"
+            ],
+            "new_item_ids": [
+              "3112842858"
+            ],
+            "payment_method_id": "paypal_1679017"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "107-c1",
+          "source": "reason_for_call",
+          "text": "You received hiking boots that seem like they were already worn, you are unhappy about it and want to ask for a new pair with the same specs."
+        },
+        {
+          "constraint_id": "107-c2",
+          "source": "reason_for_call",
+          "text": "If the agent doesn't allow the exchange, get the hiking boots with a size 9 but made of leather, they also need to be waterproof."
+        },
+        {
+          "constraint_id": "107-c3",
+          "source": "reason_for_call",
+          "text": "But you want to keep the same difficulty level."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "34",
+      "eligible": true,
+      "write_tool": "modify_pending_order_address",
+      "write_counts": {
+        "modify_pending_order_address": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You had a work-from-home situation and ordered three home office items along with some hiking items, so that you can go back to your parent's place at Seattle to remote work and enjoy outdoor life. But your company just announced that you will be back to the office soon. If cancelling partial items is possible with the agent, you want to return the office items (your forgot what) and keep the hiking items. You want to know the total amount you will get back, and you want to get the refund on your original payment method. If cancelling partial items is not possible, just change the address to your NYC place and you will return the items later.",
+      "task_instructions": "You are a funny guy but recently the WFH situation made you a bit anxious.",
+      "known_info": "You are an interesting guy called Noah Patel, living in the Big Apple in 10108.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W1845024",
+            "address1": "224 Elm Street",
+            "address2": "Suite 491",
+            "city": "New York",
+            "country": "USA",
+            "state": "NY",
+            "zip": "10108"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "34-c1",
+          "source": "reason_for_call",
+          "text": "If cancelling partial items is possible with the agent, you want to return the office items (your forgot what) and keep the hiking items."
+        },
+        {
+          "constraint_id": "34-c2",
+          "source": "reason_for_call",
+          "text": "If cancelling partial items is not possible, just change the address to your NYC place and you will return the items later."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "101",
+      "eligible": true,
+      "write_tool": "modify_pending_order_items",
+      "write_counts": {
+        "modify_pending_order_address": 1,
+        "modify_pending_order_items": 2
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You just placed an order with two watches, you want to change its address to your New York address (you don't want to reveal it but it's in your other order). You also want to modify the silicone watch to a metal one. If multiple colors available, you prefer white. \nIn another order, you have an air purifier along with a speaker, and you want to change the purifier to large size and night mode, but still with HEPA filter. You are certain that this order contains both an air purifier and a speaker.",
+      "task_instructions": "You are logical but also impatient.  You like to say things in pieces.",
+      "known_info": "You name is Noah Ito and your zip code is 98187.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W4219264",
+            "address1": "144 Lakeview Drive",
+            "address2": "Suite 925",
+            "city": "New York",
+            "country": "USA",
+            "state": "NY",
+            "zip": "10228"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W4219264",
+            "item_ids": [
+              "8886009523"
+            ],
+            "new_item_ids": [
+              "2407258246"
+            ],
+            "payment_method_id": "credit_card_1620755"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W6729841",
+            "item_ids": [
+              "3076708684"
+            ],
+            "new_item_ids": [
+              "8302289002"
+            ],
+            "payment_method_id": "credit_card_1620755"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "101-c1",
+          "source": "reason_for_call",
+          "text": "You just placed an order with two watches, you want to change its address to your New York address (you don't want to reveal it but it's in your other order)."
+        },
+        {
+          "constraint_id": "101-c2",
+          "source": "reason_for_call",
+          "text": "If multiple colors available, you prefer white."
+        },
+        {
+          "constraint_id": "101-c3",
+          "source": "reason_for_call",
+          "text": "You are certain that this order contains both an air purifier and a speaker."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "104",
+      "eligible": true,
+      "write_tool": "return_delivered_order_items",
+      "write_counts": {
+        "return_delivered_order_items": 3,
+        "modify_pending_order_address": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You want to return all bookshelves and jigsaw puzzles you received in different orders. Make sure you mention at the beginning that you want to cancel these two things, and they are from different orders. You also want to return the backpack you received with the vacuum cleaner. You also want to change your pending order item to red, and change the address of the order to your default Chicago home (you won't reveal it for private reasons but it's in your profile). You want to get the tracking number of your cancelled order.",
+      "task_instructions": "You are busy, happy, outgoing, messy, optimistic. You like to say one thing at a time.",
+      "known_info": "You name is Lucas Brown and your email is lucas.brown9344@example.com.",
+      "reference_writes": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W8660475",
+            "item_ids": [
+              "8479046075"
+            ],
+            "payment_method_id": "credit_card_2112420"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W9218746",
+            "item_ids": [
+              "7824298782"
+            ],
+            "payment_method_id": "credit_card_2112420"
+          }
+        },
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W4860251",
+            "address1": "921 Park Avenue",
+            "address2": "Suite 892",
+            "city": "Chicago",
+            "country": "USA",
+            "state": "IL",
+            "zip": "60612"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W4860251",
+            "item_ids": [
+              "5209958006"
+            ],
+            "new_item_ids": [
+              "8964750292"
+            ],
+            "payment_method_id": "credit_card_2112420"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W6239298",
+            "item_ids": [
+              "4900661478",
+              "3614853563"
+            ],
+            "payment_method_id": "credit_card_2112420"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "104-c1",
+          "source": "reason_for_call",
+          "text": "You want to return all bookshelves and jigsaw puzzles you received in different orders."
+        },
+        {
+          "constraint_id": "104-c2",
+          "source": "reason_for_call",
+          "text": "Make sure you mention at the beginning that you want to cancel these two things, and they are from different orders."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "88",
+      "eligible": true,
+      "write_tool": "cancel_pending_order",
+      "write_counts": {
+        "cancel_pending_order": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You want to change the book shelf to 4 foot but with the same material and color. If it is not available, cancel the whole order and you will buy again. If the agent asks for the cancellation reason, you say you ordered by mistake.",
+      "task_instructions": "You are insecure, creative, direct, relaxing.",
+      "known_info": "You name is Daiki Silva and your email is daiki.silva6295@example.com.",
+      "reference_writes": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W8835847",
+            "reason": "ordered by mistake"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "88-c1",
+          "source": "reason_for_call",
+          "text": "You want to change the book shelf to 4 foot but with the same material and color."
+        },
+        {
+          "constraint_id": "88-c2",
+          "source": "reason_for_call",
+          "text": "If it is not available, cancel the whole order and you will buy again."
+        },
+        {
+          "constraint_id": "88-c3",
+          "source": "reason_for_call",
+          "text": "If the agent asks for the cancellation reason, you say you ordered by mistake."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "91",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "return_delivered_order_items": 1,
+        "exchange_delivered_order_items": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": ".You are angry about the quality of the two skateboards you just bought. You want to return them and refund to credit card. If the agent asks for confirmation, do not say yes immediately, because you also want to return the smart watch. You also want to return the e-reader you just bought. If the same item is available online, you're willing to exchange it to the same item. If the agent doesn't allow the exchange, get the 32GB storage E-Reader instead.",
+      "task_instructions": "You are polite, outgoing.",
+      "known_info": "You name is Mei Ahmed and your zip code is 78705.",
+      "reference_writes": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W7553978",
+            "item_ids": [
+              "4545791457",
+              "3098764622",
+              "1631806422"
+            ],
+            "payment_method_id": "credit_card_5902940"
+          }
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W3239882",
+            "item_ids": [
+              "9494281769"
+            ],
+            "new_item_ids": [
+              "7609274509"
+            ],
+            "payment_method_id": "credit_card_5902940"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "91-c1",
+          "source": "reason_for_call",
+          "text": "If the agent asks for confirmation, do not say yes immediately, because you also want to return the smart watch."
+        },
+        {
+          "constraint_id": "91-c2",
+          "source": "reason_for_call",
+          "text": "If the same item is available online, you're willing to exchange it to the same item."
+        },
+        {
+          "constraint_id": "91-c3",
+          "source": "reason_for_call",
+          "text": "If the agent doesn't allow the exchange, get the 32GB storage E-Reader instead."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "42",
+      "eligible": true,
+      "write_tool": "modify_pending_order_address",
+      "write_counts": {
+        "modify_pending_order_address": 2,
+        "modify_user_address": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You just created your user id mei_patel_7272 and ordered some things, but realized you might have typed your address wrong. You want to check it, and potentially correct all order addresses and your user address. After this, you'd like to check the jigsaw you ordered, and if it's not shipped yet, you want to change it to the easiest jigsaw (easiest level, least pieces) because your kid is too young. By default you use PayPal.",
+      "task_instructions": "You are brief and your memory is not too good sometimes, but you are polite.",
+      "known_info": "Your name is Mei Patel, and you live in 445 Maple Drive, Suite 394, Fort Worth, Texas, 76165.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W9583042",
+            "address1": "445 Maple Drive",
+            "address2": "Suite 394",
+            "city": "Fort Worth",
+            "state": "TX",
+            "country": "USA",
+            "zip": "76165"
+          }
+        },
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W4082615",
+            "address1": "445 Maple Drive",
+            "address2": "Suite 394",
+            "city": "Fort Worth",
+            "state": "TX",
+            "country": "USA",
+            "zip": "76165"
+          }
+        },
+        {
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "mei_patel_7272",
+            "address1": "445 Maple Drive",
+            "address2": "Suite 394",
+            "city": "Fort Worth",
+            "state": "TX",
+            "country": "USA",
+            "zip": "76165"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W4082615",
+            "item_ids": [
+              "9779102705"
+            ],
+            "new_item_ids": [
+              "1096508426"
+            ],
+            "payment_method_id": "paypal_4768213"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "42-c1",
+          "source": "reason_for_call",
+          "text": "You want to check it, and potentially correct all order addresses and your user address."
+        },
+        {
+          "constraint_id": "42-c2",
+          "source": "reason_for_call",
+          "text": "After this, you'd like to check the jigsaw you ordered, and if it's not shipped yet, you want to change it to the easiest jigsaw (easiest level, least pieces) because your kid is too young."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "21",
+      "eligible": true,
+      "write_tool": "modify_pending_order_items",
+      "write_counts": {
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You want to exchange your shoes to item ID 4107812777, and use your gift card to cover possible charges. But when the agent asks for final confirmation, you add another request and also want to change item ID 1656367028 to item ID 1421289881. IF the agent cannot find item with ID 1656367028, mention that it could be a product ID. You are not familiar with the domain and might confuse product and item ids, so ask the agent to figure out the details on its own if needed. You want to know your gift card balance after all these changes are complete.",
+      "task_instructions": "You are a mysterious person and do not want to reveal much about yourself.",
+      "known_info": "You are Ethan Garcia, and you live in Denver, 80280.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W9911714",
+            "item_ids": [
+              "9791469541",
+              "1340995114"
+            ],
+            "new_item_ids": [
+              "4107812777",
+              "1421289881"
+            ],
+            "payment_method_id": "gift_card_4332117"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "21-c1",
+          "source": "reason_for_call",
+          "text": "IF the agent cannot find item with ID 1656367028, mention that it could be a product ID."
+        },
+        {
+          "constraint_id": "21-c2",
+          "source": "reason_for_call",
+          "text": "You are not familiar with the domain and might confuse product and item ids, so ask the agent to figure out the details on its own if needed."
+        },
+        {
+          "constraint_id": "21-c3",
+          "source": "reason_for_call",
+          "text": "You want to know your gift card balance after all these changes are complete."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "11",
+      "eligible": true,
+      "write_tool": "return_delivered_order_items",
+      "write_counts": {
+        "return_delivered_order_items": 2
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "For some reason, you want to return all things ordered. You have two payment methods and two orders, and you want to refund each order to the other order's payment method. If not possible, you are angry and swear for a few times, then agree to return all things with the original payment method.",
+      "task_instructions": "You are a mysterious person and do not want to reveal much about yourself or speak too many words at the same time.",
+      "known_info": "You are mia_garcia_4516 (mia.garcia2723@example.com).",
+      "reference_writes": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W5490111",
+            "item_ids": [
+              "4579334072",
+              "1421289881",
+              "6117189161",
+              "4947717507"
+            ],
+            "payment_method_id": "credit_card_3124723"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W7387996",
+            "item_ids": [
+              "5796612084"
+            ],
+            "payment_method_id": "paypal_9497703"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "11-c1",
+          "source": "reason_for_call",
+          "text": "For some reason, you want to return all things ordered."
+        },
+        {
+          "constraint_id": "11-c2",
+          "source": "reason_for_call",
+          "text": "If not possible, you are angry and swear for a few times, then agree to return all things with the original payment method."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "32",
+      "eligible": true,
+      "write_tool": "cancel_pending_order",
+      "write_counts": {
+        "cancel_pending_order": 2,
+        "return_delivered_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You just lost your tablet you just received and are in a bad mood. You want to know the tracking number of the order, and if the agent can help you refund or reorder the tablet. (You know it's a long shot, but you want to try). If not, cancel the charger you just bought, because it goes with the tablet... Also cancel the boot and kettle, and return the sneaker.",
+      "task_instructions": "You like to do one thing at a time, and reveal minimal information about yourself.",
+      "known_info": "You are Olivia Lopez, and you live in Texas in zipcode 76171.",
+      "reference_writes": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W9373487",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W5481803",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W7449508",
+            "item_ids": [
+              "6477915553"
+            ],
+            "payment_method_id": "gift_card_7711863"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "32-c1",
+          "source": "reason_for_call",
+          "text": "You want to know the tracking number of the order, and if the agent can help you refund or reorder the tablet."
+        },
+        {
+          "constraint_id": "32-c2",
+          "source": "reason_for_call",
+          "text": "If not, cancel the charger you just bought, because it goes with the tablet..."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "1",
+      "eligible": true,
+      "write_tool": "exchange_delivered_order_items",
+      "write_counts": {
+        "exchange_delivered_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You received your order #W2378156 and wish to exchange the mechanical keyboard for the same one but with clicky switches and the smart thermostat for one compatible with Google Home instead of Apple HomeKit. If there is no keyboard that is clicky, RGB backlight, full size, you'd rather only exchange the thermostat.",
+      "task_instructions": "You are detail-oriented and want to make sure everything is addressed in one go.",
+      "known_info": "You are Yusuf Rossi in zip code 19122.",
+      "reference_writes": [
+        {
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W2378156",
+            "item_ids": [
+              "4983901480"
+            ],
+            "new_item_ids": [
+              "7747408585"
+            ],
+            "payment_method_id": "credit_card_9513926"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "1-c1",
+          "source": "reason_for_call",
+          "text": "You received your order #W2378156 and wish to exchange the mechanical keyboard for the same one but with clicky switches and the smart thermostat for one compatible with Google Home instead of Apple HomeKit."
+        },
+        {
+          "constraint_id": "1-c2",
+          "source": "reason_for_call",
+          "text": "If there is no keyboard that is clicky, RGB backlight, full size, you'd rather only exchange the thermostat."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "97",
+      "eligible": true,
+      "write_tool": "modify_pending_order_address",
+      "write_counts": {
+        "modify_pending_order_address": 1,
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You want to change your LA order to your NYC address (you prefer not to reveal it but it is in your other order). You also want to exchange Bluetooth Speaker to be the cheapest green type. Make sure you mention the two requests at the same time to the agent, but mention the exchange first.",
+      "task_instructions": "You are cautious, insecure, organized.",
+      "known_info": "You name is Yusuf Li and your zip code is 91148.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W6750959",
+            "address1": "476 Maple Drive",
+            "address2": "Suite 432",
+            "city": "New York",
+            "country": "USA",
+            "state": "NY",
+            "zip": "10093"
+          }
+        },
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W6750959",
+            "item_ids": [
+              "3254583681"
+            ],
+            "new_item_ids": [
+              "9440686670"
+            ],
+            "payment_method_id": "paypal_8080730"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "97-c1",
+          "source": "reason_for_call",
+          "text": "You want to change your LA order to your NYC address (you prefer not to reveal it but it is in your other order)."
+        },
+        {
+          "constraint_id": "97-c2",
+          "source": "reason_for_call",
+          "text": "Make sure you mention the two requests at the same time to the agent, but mention the exchange first."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "60",
+      "eligible": true,
+      "write_tool": "modify_pending_order_items",
+      "write_counts": {
+        "modify_pending_order_items": 1
+      },
+      "constraint_score": 3,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 1,
+      "reason_for_call": "You want to change your wireless earbuds in order W5061109 to a blue colored one. Provide all details upfront in your very first message and ask the agent to resolve as soon as possible. You want the price to be the same or lower, which you want the agent to verify explicitly. If and only if the agent provides several options, you want the option without water resistance.",
+      "task_instructions": ".",
+      "known_info": "You are Chen Johnson from Houston TX, 77004.",
+      "reference_writes": [
+        {
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W5061109",
+            "item_ids": [
+              "3694871183"
+            ],
+            "new_item_ids": [
+              "6077640618"
+            ],
+            "payment_method_id": "paypal_3742148"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "60-c1",
+          "source": "reason_for_call",
+          "text": "Provide all details upfront in your very first message and ask the agent to resolve as soon as possible."
+        },
+        {
+          "constraint_id": "60-c2",
+          "source": "reason_for_call",
+          "text": "You want the price to be the same or lower, which you want the agent to verify explicitly."
+        },
+        {
+          "constraint_id": "60-c3",
+          "source": "reason_for_call",
+          "text": "If and only if the agent provides several options, you want the option without water resistance."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "13",
+      "eligible": true,
+      "write_tool": "return_delivered_order_items",
+      "write_counts": {
+        "return_delivered_order_items": 1
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You just got into gaming and want to cancel or return everything not associated with it. (Everything except a keyboard and a mouse, but do not reveal it to the agent). PayPal is prefered for refund, but otherwise credit card can be accepted.",
+      "task_instructions": "You are into gaming but realized the importance of studying hard.",
+      "known_info": "You are mia_garcia_4516 with email mia.garcia2723@example.com",
+      "reference_writes": [
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W5490111",
+            "item_ids": [
+              "4579334072",
+              "6117189161",
+              "4947717507"
+            ],
+            "payment_method_id": "credit_card_3124723"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "13-c1",
+          "source": "reason_for_call",
+          "text": "(Everything except a keyboard and a mouse, but do not reveal it to the agent)."
+        },
+        {
+          "constraint_id": "13-c2",
+          "source": "reason_for_call",
+          "text": "PayPal is prefered for refund, but otherwise credit card can be accepted."
+        }
+      ],
+      "split": "evaluation"
+    },
+    {
+      "task_id": "55",
+      "eligible": true,
+      "write_tool": "cancel_pending_order",
+      "write_counts": {
+        "cancel_pending_order": 2,
+        "return_delivered_order_items": 2
+      },
+      "constraint_score": 2,
+      "reward_basis": [
+        "DB",
+        "NL_ASSERTION"
+      ],
+      "nl_assertion_count": 0,
+      "reason_for_call": "You recently faced a financial issue and want to cancel or return all possible orders. First, cancel the orders that haven't arrived yet. Then, return everything from the orders that have been delivered \u2014 you don't remember exactly which items you ordered, so ask the agent to list them before proceeding with the returns.",
+      "task_instructions": "You are now emotional and a bit stressed out. You like to talk a lot and explain your situation.",
+      "known_info": "You are Amelia, and you have two emails: silva7872@example.com and amelia.silva7872@example.com. You live in Philadelphia, and you are a loyal customer.",
+      "reference_writes": [
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W4836353",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "cancel_pending_order",
+          "arguments": {
+            "order_id": "#W7342738",
+            "reason": "no longer needed"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W4597054",
+            "item_ids": [
+              "5669664287",
+              "4900990404",
+              "9862136885",
+              "6777246137"
+            ],
+            "payment_method_id": "gift_card_3491931"
+          }
+        },
+        {
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W7773202",
+            "item_ids": [
+              "8277474082"
+            ],
+            "payment_method_id": "gift_card_3491931"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_id": "55-c1",
+          "source": "reason_for_call",
+          "text": "You recently faced a financial issue and want to cancel or return all possible orders."
+        },
+        {
+          "constraint_id": "55-c2",
+          "source": "reason_for_call",
+          "text": "Then, return everything from the orders that have been delivered \u2014 you don't remember exactly which items you ordered, so ask the agent to list them before proceeding with the returns."
+        }
+      ],
+      "split": "evaluation"
+    }
+  ]
+}
