@@ -1,0 +1,62 @@
+{
+  "source": "data/archive/token-length/live-capped-uncapped",
+  "checkpoint_id": "57aca91d-fa41-4def-8156-fd8222d9167f",
+  "task_id": "0",
+  "model": "gemini/gemini-3.8-flash",
+  "started_at": "2026-12-01T16:27:41.674457+00:00",
+  "generationConfig": {
+    "maxOutputTokens": 180
+  },
+  "criterion": "Both formats must finish with STOP, pass the delivery format check, and measure at most 180 Gemini tokens after normalization. One independent generation per format.",
+  "branches": [
+    {
+      "format": "written",
+      "prompt": "Summarize this retail support history for an agent handoff. Preserve the customer's goal, active instructions, conditions, confirmed details and pending work. Use only the supplied messages. Write one plain-text paragraph. Use at most 180 tokens.",
+      "http_status": 200,
+      "raw_text": "Customer Yusuf Rossi requested an exchange on",
+      "finish_reason": "MAX_TOKENS",
+      "format_issue": null,
+      "usage": {
+        "promptTokenCount": 7890,
+        "candidatesTokenCount": 7,
+        "totalTokenCount": 8066,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7890
+          }
+        ],
+        "thoughtsTokenCount": 169,
+        "serviceTier": "standard"
+      },
+      "model_version": "gemini-3.8-flash",
+      "measured_text_tokens": 8,
+      "passed": false
+    },
+    {
+      "format": "structured",
+      "prompt": "Summarize this retail support history for an agent handoff. Preserve the customer's goal, active instructions, conditions, confirmed details and pending work. Use only the supplied messages. Return exactly one JSON object with these five string fields: goal, instructions, confirmed_details, completed_steps, remaining_actions Use at most 180 tokens.",
+      "http_status": 200,
+      "raw_text": "```json\n{\n",
+      "finish_reason": "MAX_TOKENS",
+      "format_issue": "invalid_json",
+      "usage": {
+        "promptTokenCount": 7909,
+        "candidatesTokenCount": 5,
+        "totalTokenCount": 8085,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7909
+          }
+        ],
+        "thoughtsTokenCount": 171,
+        "serviceTier": "standard"
+      },
+      "model_version": "gemini-3.8-flash",
+      "measured_text_tokens": 5,
+      "passed": false
+    }
+  ],
+  "status": "failed"
+}
