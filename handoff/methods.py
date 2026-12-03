@@ -156,6 +156,9 @@ def written_summary(
     """One paragraph under the named length cap."""
     limit = LENGTH_LIMITS[length]
     transcript = render_transcript(snapshot.messages)
+    # The cap applies to the paragraph Agent 2 reads. The request budget is
+    # larger so the paragraph can finish before that trim.
+    generation_tokens = max(limit, 800)
     reply = generate(
         model,
         [
@@ -174,7 +177,7 @@ def written_summary(
             UserMessage(role="user", content=transcript),
         ],
         call_name="written_handoff",
-        max_tokens=limit,
+        max_tokens=generation_tokens,
         **(DEFAULT_LLM_ARGS if llm_args is None else llm_args),
     )
     text, truncated = trim_to_tokens(reply.content or "", limit)

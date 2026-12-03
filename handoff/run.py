@@ -73,6 +73,7 @@ def run_condition(
             get_environment(),
         )
     result.info = _result_info(snapshot, packet, method, length)
+    result.info["model"] = model
     if method is not HandoffMethod.BASELINE and not snapshot.paused:
         result.info["handoff_note"] = (
             "Agent 1 ended before proposing a database write, so no handoff was sent."
@@ -95,6 +96,7 @@ def save_run(result: SimulationRun, directory: Path) -> Path:
 
 
 def _score(result: SimulationRun, task):
+    _use_experiment_model_for_assertions()
     return evaluate_simulation(
         simulation=result,
         task=task,
@@ -103,6 +105,14 @@ def _score(result: SimulationRun, task):
         domain=DOMAIN,
         communicate_scoring=CommunicateScoring(scorer=CommunicateScorer.SUBSTRING),
     )
+
+
+def _use_experiment_model_for_assertions() -> None:
+    """Score natural-language checks with the experiment model."""
+    import tau2.evaluator.evaluator_nl_assertions as nl_eval
+
+    nl_eval.DEFAULT_LLM_NL_ASSERTIONS = DEFAULT_MODEL
+    nl_eval.DEFAULT_LLM_NL_ASSERTIONS_ARGS = {}
 
 
 def _score_database_only(result: SimulationRun, task):

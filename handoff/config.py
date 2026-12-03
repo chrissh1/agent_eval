@@ -1,19 +1,19 @@
 """Shared experiment settings.
 
 The length caps apply only to the written and structured summaries. They are
-output-token budgets measured with the cl100k tokenizer, which is an estimate
-for Gemini rather than the provider's own tokenizer.
+measured with the cl100k tokenizer and then applied to the handoff text.
 """
 
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-# The Gemini key lives in the τ-bench checkout. Do not override a key already set.
+# Keys live in the τ-bench checkout. Do not override a key already set.
 load_dotenv(Path(__file__).resolve().parents[1] / "tau2-bench" / ".env")
 
 DOMAIN = "retail"
 TASK_SPLIT = "base"
+# LiteLLM routes this name to the Gemini API.
 DEFAULT_MODEL = "gemini/gemini-3.8-flash"
 DEFAULT_LLM_ARGS = {"temperature": 0}
 DEFAULT_MAX_STEPS = 200

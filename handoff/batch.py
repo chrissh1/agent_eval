@@ -51,25 +51,31 @@ def main() -> None:
     _quiet_logs()
     task_ids = load_task_ids(args.split)
     jobs = [(task_id, seed) for task_id in task_ids for seed in range(args.trials)]
-    directory = RUNS_DIR / args.method
+    directory = _run_root(args.method, args.model)
     directory.mkdir(parents=True, exist_ok=True)
     _write_manual_labels(args.split, args.trials, directory / "manual_labels.json")
     print(
-        f"Running {args.method} on {len(task_ids)} {args.split} tasks, "
-        f"{args.trials} trials, {len(jobs)} runs.",
+        f"Running {args.method} with {args.model} on {len(task_ids)} {args.split} tasks, "
+        f"{args.trials} trials, {len(jobs)} runs. Saving to {directory}.",
         flush=True,
     )
 
     workers = max(1, args.workers)
     if workers == 1:
         for task_id, seed in jobs:
-            _report(_run_job(task_id, seed, args.method, args.model, args.max_steps))
+            _report(_run_job(task_id, seed, args.method, args.model, args.max_steps, directory))
             _write_summary(directory, args)
     else:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             futures = [
                 pool.submit(
-                    _run_job, task_id, seed, args.method, args.model, args.max_steps
+                    _run_job,
+                    task_id,
+                    seed,
+                    args.method,
+                    args.model,
+                    args.max_steps,
+                    directory,
                 )
                 for task_id, seed in jobs
             ]
@@ -80,15 +86,22 @@ def main() -> None:
     print(f"Wrote {directory / 'summary.json'}", flush=True)
 
 
+def _run_root(method: str, model: str) -> Path:
+    """Keep each model in its own directory so a rerun does not replace another."""
+    slug = model.split("/")[-1]
+    return RUNS_DIR / f"{method}-{slug}"
+
+
 def _run_job(
     task_id: str,
     seed: int,
     method: str,
     model: str,
     max_steps: int,
+    run_root: Path,
 ) -> dict:
     _quiet_logs()
-    run_dir = RUNS_DIR / method / f"task-{task_id}-seed-{seed}"
+    run_dir = run_root / f"task-{task_id}-seed-{seed}"
     path = run_dir / "simulation.json"
     if path.exists():
         return {"task_id": task_id, "seed": seed, "status": "skipped", "path": str(path)}
