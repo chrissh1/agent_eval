@@ -4,6 +4,10 @@ The full-conversation evaluation grid is:
 
     python -m handoff.batch --method full --split evaluation --trials 3
 
+Both summary methods, at both length caps:
+
+    python -m handoff.batch --all-summaries --split evaluation --trials 3
+
 Completed simulations are skipped, so the same command can resume after a stop.
 """
 
@@ -32,11 +36,23 @@ OUTCOMES = (
     "preserved_but_not_followed",
     "followed",
 )
+SUMMARY_CONDITIONS = (
+    (HandoffMethod.WRITTEN.value, "short"),
+    (HandoffMethod.WRITTEN.value, "long"),
+    (HandoffMethod.STRUCTURED.value, "short"),
+    (HandoffMethod.STRUCTURED.value, "long"),
+)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run a handoff method on a task split.")
     parser.add_argument("--method", default=HandoffMethod.FULL.value)
+    parser.add_argument("--length", choices=["short", "long"])
+    parser.add_argument(
+        "--all-summaries",
+        action="store_true",
+        help="Run written and structured summaries at both length caps.",
+    )
     parser.add_argument("--split", default="evaluation")
     parser.add_argument("--trials", type=int, default=3)
     parser.add_argument("--workers", type=int, default=2)
@@ -45,25 +61,50 @@ def main() -> None:
     args = parser.parse_args()
     if args.trials < 1:
         parser.error("--trials must be at least 1")
-    if args.method in {HandoffMethod.WRITTEN.value, HandoffMethod.STRUCTURED.value}:
-        parser.error("Summary methods need a length; this grid runs one uncapped method.")
+    summary_methods = {HandoffMethod.WRITTEN.value, HandoffMethod.STRUCTURED.value}
+    if args.all_summaries:
+        conditions = SUMMARY_CONDITIONS
+    elif args.method in summary_methods and not args.length:
+        parser.error(f"{args.method} requires --length short or --length long")
+    elif args.method not in summary_methods and args.length:
+        parser.error(f"{args.method} does not take a length cap")
+    else:
+        conditions = ((args.method, args.length),)
 
     _quiet_logs()
+    for method, length in conditions:
+        args.method = method
+        args.length = length
+        _run_grid(args)
+
+
+def _run_grid(args) -> None:
     task_ids = load_task_ids(args.split)
     jobs = [(task_id, seed) for task_id in task_ids for seed in range(args.trials)]
-    directory = _run_root(args.method, args.model)
+    directory = _run_root(args.method, args.model, args.length)
     directory.mkdir(parents=True, exist_ok=True)
     _write_manual_labels(args.split, args.trials, directory / "manual_labels.json")
     print(
-        f"Running {args.method} with {args.model} on {len(task_ids)} {args.split} tasks, "
-        f"{args.trials} trials, {len(jobs)} runs. Saving to {directory}.",
+        f"Running {args.method} {args.length or ''} with {args.model} on "
+        f"{len(task_ids)} {args.split} tasks, {args.trials} trials, {len(jobs)} runs. "
+        f"Saving to {directory}.",
         flush=True,
     )
 
     workers = max(1, args.workers)
     if workers == 1:
         for task_id, seed in jobs:
-            _report(_run_job(task_id, seed, args.method, args.model, args.max_steps, directory))
+            _report(
+                _run_job(
+                    task_id,
+                    seed,
+                    args.method,
+                    args.length,
+                    args.model,
+                    args.max_steps,
+                    directory,
+                )
+            )
             _write_summary(directory, args)
     else:
         with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -73,6 +114,7 @@ def main() -> None:
                     task_id,
                     seed,
                     args.method,
+                    args.length,
                     args.model,
                     args.max_steps,
                     directory,
@@ -86,16 +128,18 @@ def main() -> None:
     print(f"Wrote {directory / 'summary.json'}", flush=True)
 
 
-def _run_root(method: str, model: str) -> Path:
-    """Keep each model in its own directory so a rerun does not replace another."""
+def _run_root(method: str, model: str, length: str | None) -> Path:
+    """Keep each model and summary length in its own directory."""
     slug = model.split("/")[-1]
-    return RUNS_DIR / f"{method}-{slug}"
+    label = f"{method}-{length}" if length else method
+    return RUNS_DIR / f"{label}-{slug}"
 
 
 def _run_job(
     task_id: str,
     seed: int,
     method: str,
+    length: str | None,
     model: str,
     max_steps: int,
     run_root: Path,
@@ -109,6 +153,7 @@ def _run_job(
         result = run_condition(
             task_id,
             method,
+            length=length,
             model=model,
             max_steps=max_steps,
             seed=seed,
@@ -177,6 +222,7 @@ def _write_summary(directory: Path, args) -> None:
     rewards = [row["reward"] for row in rows if row["reward"] is not None]
     summary = {
         "method": args.method,
+        "length": args.length,
         "split": args.split,
         "trials": args.trials,
         "model": args.model,
