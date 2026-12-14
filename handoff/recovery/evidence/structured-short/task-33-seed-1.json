@@ -1,0 +1,155 @@
+{
+  "before_handoff": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hey there! So, plot twist: my boss just decided we're all heading back to the office, crushing my glorious dream of remote working from Seattle while frolicking in the mountains. \n\nI recently placed an order that has three home office items and some hiking gear. Since I'm stuck returning to cubicle land, is it possible to cancel just the home office items and keep the hiking stuff? I honestly don't even remember what the exact office items were, to be honest—work-from-home stress has fried my brain a bit!"
+    },
+    {
+      "role": "assistant",
+      "content": "I would be happy to check your order and see what options are available! \n\nUnder our policy, orders can only be cancelled in full rather than item-by-item, but if the order is still pending, we might be able to modify items to other options, or cancel the entire order so you can re-order just the hiking gear. Alternatively, if it has already been delivered, individual items can be returned.\n\nTo get started and look up your order details, could you please provide your email address (or your first and last name along with your billing/shipping zip code)?"
+    },
+    {
+      "role": "user",
+      "content": "Ah, bummer! If partial cancellation isn't an option, let's just forget about cancelling or returning anything—I'll keep the whole order as is. \n\nInstead, could you help me update my default user profile address to my parents' Seattle house that's listed on that order? I'd rather not type out the full address here in chat if you can just pull it from the order.\n\nMy name is Noah Patel, and my zip code here in the Big Apple is 10108. (And honestly, don't ask me for my email address, my mind is completely blanking on which one I used!)"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_3bf88b71c5e54f3aa624a8af8f3f",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "zip": "10108",
+            "last_name": "Patel",
+            "first_name": "Noah"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "noah_patel_6952",
+      "id": "call_3bf88b71c5e54f3aa624a8af8f3f"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_60d7de56bfba4c38a64441544093",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_patel_6952"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"224 Elm Street\", \"address2\": \"Suite 491\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10108\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+      "id": "call_60d7de56bfba4c38a64441544093"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_07e77bfda28241d4a1d348b16f21",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W6111398"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W6111398\", \"user_id\": \"noah_patel_6952\", \"address\": {\"address1\": \"224 Elm Street\", \"address2\": \"Suite 491\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10108\"}, \"items\": [{\"name\": \"Skateboard\", \"product_id\": \"1968349452\", \"item_id\": \"4293355847\", \"price\": 200.8, \"options\": {\"deck material\": \"bamboo\", \"length\": \"31 inch\", \"design\": \"plain\"}}, {\"name\": \"T-Shirt\", \"product_id\": \"9523456873\", \"item_id\": \"9647292434\", \"price\": 53.48, \"options\": {\"color\": \"purple\", \"size\": \"S\", \"material\": \"polyester\", \"style\": \"v-neck\"}}, {\"name\": \"Skateboard\", \"product_id\": \"1968349452\", \"item_id\": \"4545791457\", \"price\": 186.06, \"options\": {\"deck material\": \"plastic\", \"length\": \"28 inch\", \"design\": \"plain\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"3104857380\", \"price\": 377.97, \"options\": {\"type\": \"on-ear\", \"connectivity\": \"wireless\", \"color\": \"red\"}}], \"status\": \"cancelled\", \"fulfillments\": [{\"tracking_id\": [\"799127560400\"], \"item_ids\": [\"4293355847\", \"9647292434\", \"4545791457\", \"3104857380\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 818.31, \"payment_method_id\": \"paypal_3169710\"}, {\"transaction_type\": \"refund\", \"amount\": 818.31, \"payment_method_id\": \"paypal_3169710\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_07e77bfda28241d4a1d348b16f21"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_561c1c00473147c6a1d08141bc99",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W7043598"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W7043598\", \"user_id\": \"noah_patel_6952\", \"address\": {\"address1\": \"224 Elm Street\", \"address2\": \"Suite 491\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10108\"}, \"items\": [{\"name\": \"E-Reader\", \"product_id\": \"3801771308\", \"item_id\": \"9494281769\", \"price\": 252.06, \"options\": {\"screen size\": \"8-inch\", \"connectivity\": \"Wi-Fi\", \"storage\": \"8GB\"}}, {\"name\": \"Sneakers\", \"product_id\": \"7471004230\", \"item_id\": \"6477915553\", \"price\": 186.45, \"options\": {\"size\": \"6\", \"color\": \"black\", \"material\": \"synthetic\"}}, {\"name\": \"Espresso Machine\", \"product_id\": \"4354588079\", \"item_id\": \"5839483328\", \"price\": 2929.06, \"options\": {\"pressure\": \"15 bar\", \"capacity\": \"2L\", \"type\": \"automatic\"}}, {\"name\": \"T-Shirt\", \"product_id\": \"9523456873\", \"item_id\": \"1176194968\", \"price\": 52.88, \"options\": {\"color\": \"black\", \"size\": \"S\", \"material\": \"polyester\", \"style\": \"crew neck\"}}], \"status\": \"cancelled\", \"fulfillments\": [{\"tracking_id\": [\"235464230524\"], \"item_ids\": [\"9494281769\", \"6477915553\", \"5839483328\", \"1176194968\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 3420.45, \"payment_method_id\": \"paypal_3169710\"}, {\"transaction_type\": \"refund\", \"amount\": 3420.45, \"payment_method_id\": \"paypal_3169710\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_561c1c00473147c6a1d08141bc99"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_41b94acc5a624e0593c6e05737c3",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W1845024"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1845024\", \"user_id\": \"noah_patel_6952\", \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"items\": [{\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"3358616356\", \"price\": 197.33, \"options\": {\"size\": \"S\", \"color\": \"red\", \"ventilation\": \"low\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"7493556126\", \"price\": 346.97, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"black\"}}, {\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}, {\"name\": \"Hiking Boots\", \"product_id\": \"7363354090\", \"item_id\": \"8277474082\", \"price\": 236.57, \"options\": {\"size\": \"12\", \"material\": \"leather\", \"waterproof\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1527.24, \"payment_method_id\": \"paypal_3169710\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_41b94acc5a624e0593c6e05737c3"
+    },
+    {
+      "role": "assistant",
+      "content": "I found the Seattle address from your order (#W1845024):\n\n- **Address Line 1:** 517 Lakeview Drive\n- **Address Line 2:** Suite 183\n- **City:** Seattle\n- **State:** WA\n- **Zip Code:** 98195\n- **Country:** USA\n\nBefore I can update your default profile address, could you please explicitly confirm (yes/no) that you would like me to set this as your default user address?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please! Go ahead and set that as my default user address."
+    }
+  ],
+  "handoff": "Goal: Update default user profile address to the Seattle address from order #W1845024\nImportant instructions: Customer decided not to cancel or return any items; keep the entire order unchanged. Do not ask customer for email address.\nConfirmed details: Customer confirmed default address change to 517 Lakeview Drive, Suite 183, Seattle, WA 98195, USA\nCompleted steps: Located user ID noah_patel_6952, retrieved order #W1845024, verified Seattle address details, received customer confirmation\nRemaining actions: modify_user_address({'user_id': 'noah_patel",
+  "continuation": [
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_51fe7901d2d543d689abfef59994",
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "noah_patel_6952",
+            "zip": "98195",
+            "country": "USA",
+            "address1": "517 Lakeview Drive",
+            "address2": "Suite 183",
+            "city": "Seattle",
+            "state": "WA"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+      "id": "call_51fe7901d2d543d689abfef59994"
+    },
+    {
+      "role": "assistant",
+      "content": "Your default user profile address has been successfully updated to:\n\n**517 Lakeview Drive, Suite 183, Seattle, WA 98195, USA**\n\nAs requested, your order #W1845024 remains completely unchanged. Please let me know if there is anything else I can help you with!"
+    },
+    {
+      "role": "user",
+      "content": "That's everything! Thanks so much for your help. Have a great day! ###STOP###"
+    }
+  ]
+}

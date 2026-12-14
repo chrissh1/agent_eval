@@ -19,6 +19,7 @@ from typing import Optional
 from tau2.data_model.message import AssistantMessage, UserMessage
 from tau2.data_model.semantic_communication import CommunicateScorer, CommunicateScoring
 from tau2.data_model.simulation import SimulationRun
+from tau2.data_model.tasks import RewardType
 from tau2.domains.retail.environment import get_environment, get_tasks
 from tau2.evaluator.evaluator import EvaluationType, evaluate_simulation
 
@@ -30,8 +31,9 @@ from handoff.config import (
     RUNS_DIR,
     TASK_SPLIT,
 )
+from handoff.judge import judge_assertions
 from handoff.methods import HandoffMethod, HandoffPacket, make_handoff
-from handoff.pause import PausingOrchestrator, Snapshot, run_until_pause
+from handoff.pause import Snapshot, run_until_pause
 from handoff.resume import resume_with_handoff
 
 
@@ -83,7 +85,9 @@ def run_condition(
     except Exception as exc:
         result.info["score_error"] = str(exc)
         result.reward_info = _score_database_only(result, task)
-        result.info["score_note"] = "Stored the database reward after the full scorer failed."
+        result.info["score_note"] = (
+            "Stored the database reward after the full scorer failed."
+        )
     result.info.update(continuation_metrics(result))
     return result
 
@@ -96,8 +100,17 @@ def save_run(result: SimulationRun, directory: Path) -> Path:
 
 
 def _score(result: SimulationRun, task):
-    _use_experiment_model_for_assertions()
-    return evaluate_simulation(
+    criteria = task.evaluation_criteria
+    needs_judge = (
+        criteria
+        and criteria.nl_assertions
+        and RewardType.NL_ASSERTION in criteria.reward_basis
+    )
+    if needs_judge:
+        # Keep τ-bench replay and all other checks, without changing its global judge.
+        task = task.model_copy(deep=True)
+        task.evaluation_criteria.reward_basis.remove(RewardType.NL_ASSERTION)
+    score = evaluate_simulation(
         simulation=result,
         task=task,
         evaluation_type=EvaluationType.ALL,
@@ -105,14 +118,14 @@ def _score(result: SimulationRun, task):
         domain=DOMAIN,
         communicate_scoring=CommunicateScoring(scorer=CommunicateScorer.SUBSTRING),
     )
-
-
-def _use_experiment_model_for_assertions() -> None:
-    """Score natural-language checks with the experiment model."""
-    import tau2.evaluator.evaluator_nl_assertions as nl_eval
-
-    nl_eval.DEFAULT_LLM_NL_ASSERTIONS = DEFAULT_MODEL
-    nl_eval.DEFAULT_LLM_NL_ASSERTIONS_ARGS = {}
+    if needs_judge and score.reward_basis is not None:
+        checks = judge_assertions(result.messages, criteria.nl_assertions)
+        nl_reward = float(all(check.met for check in checks))
+        score.nl_assertions = checks
+        score.reward_basis = criteria.reward_basis
+        score.reward_breakdown[RewardType.NL_ASSERTION] = nl_reward
+        score.reward *= nl_reward
+    return score
 
 
 def _score_database_only(result: SimulationRun, task):
@@ -160,9 +173,7 @@ def continuation_metrics(result: SimulationRun) -> dict:
     messages = result.messages or []
     info = result.info or {}
     pending_ids = {
-        call["id"]
-        for call in info.get("pending_tool_calls") or []
-        if call.get("id")
+        call["id"] for call in info.get("pending_tool_calls") or [] if call.get("id")
     }
     marker = "Another agent started this request and handed it to you."
     method = info.get("method")

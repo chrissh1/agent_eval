@@ -45,7 +45,9 @@ SUMMARY_CONDITIONS = (
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run a handoff method on a task split.")
+    parser = argparse.ArgumentParser(
+        description="Run a handoff method on a task split."
+    )
     parser.add_argument("--method", default=HandoffMethod.FULL.value)
     parser.add_argument("--length", choices=["short", "long"])
     parser.add_argument(
@@ -148,7 +150,12 @@ def _run_job(
     run_dir = run_root / f"task-{task_id}-seed-{seed}"
     path = run_dir / "simulation.json"
     if path.exists():
-        return {"task_id": task_id, "seed": seed, "status": "skipped", "path": str(path)}
+        return {
+            "task_id": task_id,
+            "seed": seed,
+            "status": "skipped",
+            "path": str(path),
+        }
     try:
         result = run_condition(
             task_id,
@@ -219,8 +226,17 @@ def _write_summary(directory: Path, args) -> None:
     for path in sorted(directory.glob("task-*-seed-*/error.json")):
         if not path.with_name("simulation.json").exists():
             errors.append(json.loads(path.read_text()))
-    rewards = [row["reward"] for row in rows if row["reward"] is not None]
-    summary = {
+    summary = _summary(rows, errors, args, directory)
+    (directory / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+
+
+def _summary(rows, errors, args, directory):
+    rewards = [
+        row["reward"]
+        for row in rows
+        if row["reward"] is not None and row["score_error"] is None
+    ]
+    return {
         "method": args.method,
         "length": args.length,
         "split": args.split,
@@ -234,9 +250,7 @@ def _write_summary(directory: Path, args) -> None:
         "mean_tool_calls_after_handoff": _mean(
             [row["tool_calls_after_handoff"] for row in rows]
         ),
-        "mean_follow_up_questions": _mean(
-            [row["follow_up_questions"] for row in rows]
-        ),
+        "mean_follow_up_questions": _mean([row["follow_up_questions"] for row in rows]),
         "mean_handoff_tokens": _mean(
             [row["handoff_tokens"] for row in rows if row["handoff_tokens"] is not None]
         ),
@@ -250,7 +264,6 @@ def _write_summary(directory: Path, args) -> None:
         "runs": rows,
         "errors": errors,
     }
-    (directory / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 
 def _row_from_simulation(path: Path) -> dict:

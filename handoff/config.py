@@ -8,8 +8,9 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# Keys live in the τ-bench checkout. Do not override a key already set.
-load_dotenv(Path(__file__).resolve().parents[1] / "tau2-bench" / ".env")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(PROJECT_ROOT / "tau2-bench" / ".env")
+load_dotenv(PROJECT_ROOT / ".env")
 
 DOMAIN = "retail"
 TASK_SPLIT = "base"

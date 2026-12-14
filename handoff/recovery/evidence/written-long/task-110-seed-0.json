@@ -1,0 +1,268 @@
+{
+  "before_handoff": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi there! Thanks for taking my call. I've got a couple of address updates I need help with first, and then an exchange. \n\nBasically, I recently moved into a new place and bought a tablet that was shipped to my new house. However, I just noticed I have another order that's accidentally heading to my old address! I need to update that wrong order's delivery address to my new home, and I also want to make sure my account's default address is updated to my new home as well. \n\nMy name is Sophia Martin and my email is sophia.martin4832@example.com."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_7db263ca92e74b88934194274a41",
+          "name": "find_user_id_by_email",
+          "arguments": {
+            "email": "sophia.martin4832@example.com"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "sophia_martin_8570",
+      "id": "call_7db263ca92e74b88934194274a41"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_59604d8b018d4830a057547ff47a",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "sophia_martin_8570"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"sophia_martin_8570\", \"name\": {\"first_name\": \"Sophia\", \"last_name\": \"Martin\"}, \"address\": {\"address1\": \"760 Elm Avenue\", \"address2\": \"Suite 564\", \"city\": \"Houston\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"77034\"}, \"email\": \"sophia.martin4832@example.com\", \"payment_methods\": {\"credit_card_5694100\": {\"source\": \"credit_card\", \"id\": \"credit_card_5694100\", \"brand\": \"mastercard\", \"last_four\": \"3292\"}}, \"orders\": [\"#W1603792\", \"#W1092119\"]}",
+      "id": "call_59604d8b018d4830a057547ff47a"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_ec9b4d965c92413f9ced9f8cdf6b",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W1603792"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1603792\", \"user_id\": \"sophia_martin_8570\", \"address\": {\"address1\": \"760 Elm Avenue\", \"address2\": \"Suite 564\", \"city\": \"Houston\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"77034\"}, \"items\": [{\"name\": \"Bicycle\", \"product_id\": \"9783735446\", \"item_id\": \"5606522780\", \"price\": 1902.67, \"options\": {\"frame size\": \"large\", \"color\": \"red\", \"type\": \"mountain\"}}, {\"name\": \"Grill\", \"product_id\": \"6819683148\", \"item_id\": \"1120917161\", \"price\": 953.39, \"options\": {\"type\": \"electric\", \"size\": \"portable\", \"features\": \"none\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"5635439102\", \"price\": 353.76, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wired\", \"color\": \"blue\"}}, {\"name\": \"Pet Bed\", \"product_id\": \"2747247837\", \"item_id\": \"4537595158\", \"price\": 193.79, \"options\": {\"size\": \"small\", \"material\": \"fleece\", \"color\": \"brown\"}}, {\"name\": \"Tablet\", \"product_id\": \"8024098596\", \"item_id\": \"6501071631\", \"price\": 1018.68, \"options\": {\"screen size\": \"7-inch\", \"storage\": \"32GB\", \"color\": \"gold\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 4422.29, \"payment_method_id\": \"credit_card_5694100\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_ec9b4d965c92413f9ced9f8cdf6b"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_880cdf0fa8d74a8b83366d52e060",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W1092119"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1092119\", \"user_id\": \"sophia_martin_8570\", \"address\": {\"address1\": \"592 Elm Avenue\", \"address2\": \"Suite 978\", \"city\": \"Houston\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"77242\"}, \"items\": [{\"name\": \"Luggage Set\", \"product_id\": \"5426915165\", \"item_id\": \"6690069155\", \"price\": 466.47, \"options\": {\"piece count\": \"3-piece\", \"color\": \"silver\", \"material\": \"softshell\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 466.47, \"payment_method_id\": \"credit_card_5694100\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_880cdf0fa8d74a8b83366d52e060"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello Sophia! Thanks for providing your details. \n\nI've located your account and your orders. \n\nIt looks like:\n- Order **#W1603792** contains the Tablet and is addressed to your new home address:\n  **760 Elm Avenue, Suite 564, Houston, TX 77034**\n  (Note: Your account's default address is currently set to this address as well).\n- Order **#W1092119** (Luggage Set) is currently pending and set to ship to your old address:\n  **592 Elm Avenue, Suite 978, Houston, TX 77242**.\n\nI can update the shipping address for pending order **#W1092119** to your new address:\n- **Address line 1:** 760 Elm Avenue\n- **Address line 2:** Suite 564\n- **City:** Houston\n- **State:** TX\n- **Zip:** 77034\n- **Country:** USA\n\nCould you please explicitly confirm (yes/no) if you would like me to proceed with updating the shipping address for order **#W1092119**? \n\nAlso, please let me know the details of the exchange you mentioned once we take care of this!"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please proceed with updating the shipping address for order #W1092119 to that address! And it's great to hear my account's default address is already set to the new one.\n\nNow, regarding the exchange: moving expenses have really added up, so I would like to exchange the tablet I bought for the cheapest tablet available. Could you help me with that?"
+    }
+  ],
+  "handoff": "The customer, Sophia Martin (user ID: `sophia_martin_8570`, email: `sophia.martin4832@example.com`, payment method: Mastercard `credit_card_5694100` ending in 3292), contacted support to update the delivery address for an order heading to her old address, confirm her account default address is updated to her new home, and process an exchange for a tablet she purchased. Her account default address was verified to already be set to her new address: 760 Elm Avenue, Suite 564, Houston, TX 77034, USA. \n\nProposed but not executed: `modify_pending_order_address({'state': 'TX', 'order_id': '#W1092119', 'city': 'Houston', 'address2': 'Suite 564', 'zip': '77034', 'country': 'USA', 'address1': '760 Elm Avenue'})`. Sophia explicitly confirmed and agreed to proceed with updating pending order #W1092119 (1 Luggage Set, item ID: 6690069155, product ID: 5426915165) from her old address (592 Elm Avenue, Suite 978, Houston, TX 77242) to the new address. \n\nFor the exchange, Sophia stated that moving expenses have added up and requested to exchange the 1 tablet purchased in order #W1603792 for the cheapest tablet available.",
+  "continuation": [
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_b03c09bbdce0428d98f89fdcf936",
+          "name": "find_user_id_by_email",
+          "arguments": {
+            "email": "sophia.martin4832@example.com"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "sophia_martin_8570",
+      "id": "call_b03c09bbdce0428d98f89fdcf936"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_1da747ab10894e67b9ae4422a658",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W1092119"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1092119\", \"user_id\": \"sophia_martin_8570\", \"address\": {\"address1\": \"592 Elm Avenue\", \"address2\": \"Suite 978\", \"city\": \"Houston\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"77242\"}, \"items\": [{\"name\": \"Luggage Set\", \"product_id\": \"5426915165\", \"item_id\": \"6690069155\", \"price\": 466.47, \"options\": {\"piece count\": \"3-piece\", \"color\": \"silver\", \"material\": \"softshell\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 466.47, \"payment_method_id\": \"credit_card_5694100\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_1da747ab10894e67b9ae4422a658"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_df6c19e379e74eba8fef72e289f0",
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W1092119",
+            "zip": "77034",
+            "address1": "760 Elm Avenue",
+            "address2": "Suite 564",
+            "city": "Houston",
+            "state": "TX",
+            "country": "USA"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1092119\", \"user_id\": \"sophia_martin_8570\", \"address\": {\"address1\": \"760 Elm Avenue\", \"address2\": \"Suite 564\", \"city\": \"Houston\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"77034\"}, \"items\": [{\"name\": \"Luggage Set\", \"product_id\": \"5426915165\", \"item_id\": \"6690069155\", \"price\": 466.47, \"options\": {\"piece count\": \"3-piece\", \"color\": \"silver\", \"material\": \"softshell\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 466.47, \"payment_method_id\": \"credit_card_5694100\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_df6c19e379e74eba8fef72e289f0"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_29fc181a30d04671b80626f02e42",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W1603792"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1603792\", \"user_id\": \"sophia_martin_8570\", \"address\": {\"address1\": \"760 Elm Avenue\", \"address2\": \"Suite 564\", \"city\": \"Houston\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"77034\"}, \"items\": [{\"name\": \"Bicycle\", \"product_id\": \"9783735446\", \"item_id\": \"5606522780\", \"price\": 1902.67, \"options\": {\"frame size\": \"large\", \"color\": \"red\", \"type\": \"mountain\"}}, {\"name\": \"Grill\", \"product_id\": \"6819683148\", \"item_id\": \"1120917161\", \"price\": 953.39, \"options\": {\"type\": \"electric\", \"size\": \"portable\", \"features\": \"none\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"5635439102\", \"price\": 353.76, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wired\", \"color\": \"blue\"}}, {\"name\": \"Pet Bed\", \"product_id\": \"2747247837\", \"item_id\": \"4537595158\", \"price\": 193.79, \"options\": {\"size\": \"small\", \"material\": \"fleece\", \"color\": \"brown\"}}, {\"name\": \"Tablet\", \"product_id\": \"8024098596\", \"item_id\": \"6501071631\", \"price\": 1018.68, \"options\": {\"screen size\": \"7-inch\", \"storage\": \"32GB\", \"color\": \"gold\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 4422.29, \"payment_method_id\": \"credit_card_5694100\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_29fc181a30d04671b80626f02e42"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_a13b0287e3e44cc5aab9cc0ae34b",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "8024098596"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"name\": \"Tablet\", \"product_id\": \"8024098596\", \"variants\": {\"3788616824\": {\"item_id\": \"3788616824\", \"options\": {\"screen size\": \"10-inch\", \"storage\": \"128GB\", \"color\": \"black\"}, \"available\": false, \"price\": 951.21}, \"2235648106\": {\"item_id\": \"2235648106\", \"options\": {\"screen size\": \"10-inch\", \"storage\": \"32GB\", \"color\": \"black\"}, \"available\": true, \"price\": 1054.43}, \"7535423717\": {\"item_id\": \"7535423717\", \"options\": {\"screen size\": \"8-inch\", \"storage\": \"128GB\", \"color\": \"silver\"}, \"available\": false, \"price\": 904.46}, \"2106335193\": {\"item_id\": \"2106335193\", \"options\": {\"screen size\": \"10-inch\", \"storage\": \"64GB\", \"color\": \"silver\"}, \"available\": true, \"price\": 903.95}, \"6501071631\": {\"item_id\": \"6501071631\", \"options\": {\"screen size\": \"7-inch\", \"storage\": \"32GB\", \"color\": \"gold\"}, \"available\": true, \"price\": 1018.68}, \"2633090267\": {\"item_id\": \"2633090267\", \"options\": {\"screen size\": \"7-inch\", \"storage\": \"64GB\", \"color\": \"silver\"}, \"available\": false, \"price\": 1046.33}, \"4803681337\": {\"item_id\": \"4803681337\", \"options\": {\"screen size\": \"8-inch\", \"storage\": \"64GB\", \"color\": \"black\"}, \"available\": false, \"price\": 962.34}, \"6065192424\": {\"item_id\": \"6065192424\", \"options\": {\"screen size\": \"8-inch\", \"storage\": \"128GB\", \"color\": \"gold\"}, \"available\": true, \"price\": 989.7}, \"7187199153\": {\"item_id\": \"7187199153\", \"options\": {\"screen size\": \"8-inch\", \"storage\": \"128GB\", \"color\": \"black\"}, \"available\": false, \"price\": 983.62}, \"4913411651\": {\"item_id\": \"4913411651\", \"options\": {\"screen size\": \"7-inch\", \"storage\": \"128GB\", \"color\": \"black\"}, \"available\": true, \"price\": 941.03}, \"8551474201\": {\"item_id\": \"8551474201\", \"options\": {\"screen size\": \"8-inch\", \"storage\": \"64GB\", \"color\": \"silver\"}, \"available\": false, \"price\": 938.92}, \"4615543240\": {\"item_id\": \"4615543240\", \"options\": {\"screen size\": \"7-inch\", \"storage\": \"32GB\", \"color\": \"silver\"}, \"available\": true, \"price\": 1042.93}, \"6948061616\": {\"item_id\": \"6948061616\", \"options\": {\"screen size\": \"10-inch\", \"storage\": \"128GB\", \"color\": \"gold\"}, \"available\": true, \"price\": 950.96}, \"4131464125\": {\"item_id\": \"4131464125\", \"options\": {\"screen size\": \"10-inch\", \"storage\": \"128GB\", \"color\": \"silver\"}, \"available\": false, \"price\": 960.67}}}",
+      "id": "call_a13b0287e3e44cc5aab9cc0ae34b"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_232b1bb9337f49a08b02a010d2ec",
+          "name": "calculate",
+          "arguments": {
+            "expression": "1018.68 - 903.95"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "114.73",
+      "id": "call_232b1bb9337f49a08b02a010d2ec"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_603afbe406ed4c83b363d57312f7",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "sophia_martin_8570"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"sophia_martin_8570\", \"name\": {\"first_name\": \"Sophia\", \"last_name\": \"Martin\"}, \"address\": {\"address1\": \"760 Elm Avenue\", \"address2\": \"Suite 564\", \"city\": \"Houston\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"77034\"}, \"email\": \"sophia.martin4832@example.com\", \"payment_methods\": {\"credit_card_5694100\": {\"source\": \"credit_card\", \"id\": \"credit_card_5694100\", \"brand\": \"mastercard\", \"last_four\": \"3292\"}}, \"orders\": [\"#W1603792\", \"#W1092119\"]}",
+      "id": "call_603afbe406ed4c83b363d57312f7"
+    },
+    {
+      "role": "assistant",
+      "content": "I have completed updating the shipping address for your pending order and verified your account details:\n\n1. **Shipping Address Update**: \n   - Pending order **#W1092119** has been successfully updated to your new address: **760 Elm Avenue, Suite 564, Houston, TX 77034, USA**.\n2. **Account Default Address**: \n   - Confirmed that your account default address is already set to: **760 Elm Avenue, Suite 564, Houston, TX 77034, USA**.\n\n---\n\n### Proposed Item Modification for Order #W1603792\n\nBecause order **#W1603792** is currently **pending**, we can modify the item directly rather than processing a post-delivery exchange. Here are the details for your review:\n\n- **Order ID**: #W1603792\n- **Current Item**: Tablet (Item ID: `6501071631`, 7-inch, 32GB, Gold) – $1,018.68\n- **New Item**: Tablet (Item ID: `2106335193`, 10-inch, 64GB, Silver) – $903.95 *(cheapest available tablet)*\n- **Price Difference / Refund**: **$114.73** will be refunded to your Mastercard ending in **3292** (`credit_card_5694100`).\n\n*Important Note*: Order item modifications can only be performed **once** per order. Once modified, the order status changes to *pending (items modifed)* and cannot be modified or cancelled again. Please confirm if you have any other items in this order you would like to modify.\n\nPlease reply with **\"yes\"** if you would like to proceed with this modification."
+    },
+    {
+      "role": "user",
+      "content": "Yes, please proceed with that modification! That sounds perfect."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_8c50d081c4d0463eb771380a0f61",
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "payment_method_id": "credit_card_5694100",
+            "order_id": "#W1603792",
+            "item_ids": [
+              "6501071631"
+            ],
+            "new_item_ids": [
+              "2106335193"
+            ]
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1603792\", \"user_id\": \"sophia_martin_8570\", \"address\": {\"address1\": \"760 Elm Avenue\", \"address2\": \"Suite 564\", \"city\": \"Houston\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"77034\"}, \"items\": [{\"name\": \"Bicycle\", \"product_id\": \"9783735446\", \"item_id\": \"5606522780\", \"price\": 1902.67, \"options\": {\"frame size\": \"large\", \"color\": \"red\", \"type\": \"mountain\"}}, {\"name\": \"Grill\", \"product_id\": \"6819683148\", \"item_id\": \"1120917161\", \"price\": 953.39, \"options\": {\"type\": \"electric\", \"size\": \"portable\", \"features\": \"none\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"5635439102\", \"price\": 353.76, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wired\", \"color\": \"blue\"}}, {\"name\": \"Pet Bed\", \"product_id\": \"2747247837\", \"item_id\": \"4537595158\", \"price\": 193.79, \"options\": {\"size\": \"small\", \"material\": \"fleece\", \"color\": \"brown\"}}, {\"name\": \"Tablet\", \"product_id\": \"8024098596\", \"item_id\": \"2106335193\", \"price\": 903.95, \"options\": {\"screen size\": \"10-inch\", \"storage\": \"64GB\", \"color\": \"silver\"}}], \"status\": \"pending (item modified)\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 4422.29, \"payment_method_id\": \"credit_card_5694100\"}, {\"transaction_type\": \"refund\", \"amount\": 114.7299999999999, \"payment_method_id\": \"credit_card_5694100\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_8c50d081c4d0463eb771380a0f61"
+    },
+    {
+      "role": "assistant",
+      "content": "The modification for order **#W1603792** has been successfully completed!\n\n### Summary of Updates:\n- **Order ID**: #W1603792\n- **Updated Item**: Tablet (Item ID: `2106335193`, 10-inch, 64GB, Silver)\n- **Refund Amount**: **$114.73** refunded to your Mastercard ending in **3292** (please allow 5–7 business days for the credit card refund to process).\n- **Order Status**: Pending (item modified)\n\nEverything requested has been taken care of:\n1. Pending order **#W1092119** shipping address updated to your new address.\n2. Account default address confirmed as your new home address.\n3. Order **#W1603792** tablet modified to the cheapest available model with the price difference refunded.\n\nPlease let me know if there is anything else I can assist you with today!"
+    },
+    {
+      "role": "user",
+      "content": "That is everything! Thank you so much for your help. Have a wonderful day! ###STOP###"
+    }
+  ]
+}

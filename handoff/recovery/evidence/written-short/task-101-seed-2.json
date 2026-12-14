@@ -1,0 +1,211 @@
+{
+  "before_handoff": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi. I need help modifying a couple of recent orders I placed. Let's start with the order I just put in with two watches."
+    },
+    {
+      "role": "assistant",
+      "content": "I would be happy to help you with that!\n\nTo get started, could you please provide your email address (or your first name, last name, and zip code) so that I can look up your account?"
+    },
+    {
+      "role": "user",
+      "content": "I don't remember my email address. My name is Noah Ito and my zip code is 98187."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_7f4e2bdb85b643e4a687a9035077",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "last_name": "Ito",
+            "first_name": "Noah",
+            "zip": "98187"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "noah_ito_3850",
+      "id": "call_7f4e2bdb85b643e4a687a9035077"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_ee8c587ccb1d4ae88d471d7ccfde",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_ito_3850"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_ito_3850\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Ito\"}, \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"email\": \"noah.ito4296@example.com\", \"payment_methods\": {\"credit_card_1620755\": {\"source\": \"credit_card\", \"id\": \"credit_card_1620755\", \"brand\": \"mastercard\", \"last_four\": \"1065\"}}, \"orders\": [\"#W3445693\", \"#W4219264\", \"#W6729841\"]}",
+      "id": "call_ee8c587ccb1d4ae88d471d7ccfde"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_f4dd45c8c64f42c4b2f519021344",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W3445693"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W3445693\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"144 Lakeview Drive\", \"address2\": \"Suite 925\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10228\"}, \"items\": [{\"name\": \"Sneakers\", \"product_id\": \"7471004230\", \"item_id\": \"6477915553\", \"price\": 186.45, \"options\": {\"size\": \"6\", \"color\": \"black\", \"material\": \"synthetic\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"2206116040\", \"price\": 209.91, \"options\": {\"size\": \"L\", \"color\": \"blue\", \"ventilation\": \"high\"}}, {\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"6341716129\", \"price\": 523.31, \"options\": {\"room size\": \"large\", \"filter type\": \"HEPA\", \"features\": \"smart sensors\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"870596657470\"], \"item_ids\": [\"6477915553\", \"2206116040\", \"6341716129\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 919.67, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_f4dd45c8c64f42c4b2f519021344"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_bcce93c97dfa4b94922e8e7647b2",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4219264"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4219264\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"items\": [{\"name\": \"Jigsaw Puzzle\", \"product_id\": \"1808611083\", \"item_id\": \"7869640094\", \"price\": 47.59, \"options\": {\"pieces\": \"2000\", \"theme\": \"animals\", \"difficulty level\": \"expert\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"8886009523\", \"price\": 1944.02, \"options\": {\"strap material\": \"silicone\", \"dial color\": \"blue\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"9112290483\", \"price\": 1925.16, \"options\": {\"strap material\": \"metal\", \"dial color\": \"blue\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 3916.77, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_bcce93c97dfa4b94922e8e7647b2"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you for confirming your information, Noah! I have located your account and found pending order **#W4219264**, which contains two wristwatches and a jigsaw puzzle:\n\n1. **Wristwatch** (Dial color: Blue, Strap material: Silicone) – $1,944.02 (Item ID: `8886009523`)\n2. **Wristwatch** (Dial color: Blue, Strap material: Metal) – $1,925.16 (Item ID: `9112290483`)\n3. **Jigsaw Puzzle** (Pieces: 2000, Theme: Animals, Difficulty: Expert) – $47.59 (Item ID: `7869640094`)\n\nHow would you like to modify this order?"
+    },
+    {
+      "role": "user",
+      "content": "First, I want to update the shipping address for that order. Change it to my New York address. It's listed on my other order, so you can pull it from there."
+    },
+    {
+      "role": "assistant",
+      "content": "I found the New York shipping address from your previous order:\n\n- **Address Line 1:** 144 Lakeview Drive  \n- **Address Line 2:** Suite 925  \n- **City:** New York  \n- **State:** NY  \n- **Zip Code:** 10228  \n- **Country:** USA  \n\nBefore I proceed, please confirm:  \nDo you want to update the shipping address for order **#W4219264** to the New York address listed above? (Yes/No)"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please update it."
+    }
+  ],
+  "handoff": "Customer Noah Ito (ID: `noah_ito_3850`, email: `noah.ito4296@example.com`, card: Mastercard ending in 1065) wants to modify multiple recent orders, beginning with pending order `#W4219264`, which contains 2 wristwatches (IDs: `8886009523`, `9112290483`) and 1 jigsaw puzzle (ID: `7869640094`). The customer confirmed changing the shipping address for `#W4219264` from 619 Broadway, Suite 484, Seattle, WA",
+  "continuation": [
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_061c30a95437418a8596c3d163cc",
+          "name": "find_user_id_by_email",
+          "arguments": {
+            "email": "noah.ito4296@example.com"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "noah_ito_3850",
+      "id": "call_061c30a95437418a8596c3d163cc"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_291420ad6c2b4aef9e75e0a92c08",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_ito_3850"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_ito_3850\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Ito\"}, \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"email\": \"noah.ito4296@example.com\", \"payment_methods\": {\"credit_card_1620755\": {\"source\": \"credit_card\", \"id\": \"credit_card_1620755\", \"brand\": \"mastercard\", \"last_four\": \"1065\"}}, \"orders\": [\"#W3445693\", \"#W4219264\", \"#W6729841\"]}",
+      "id": "call_291420ad6c2b4aef9e75e0a92c08"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_1a75e8796ca14d31a183063f827c",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4219264"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4219264\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"items\": [{\"name\": \"Jigsaw Puzzle\", \"product_id\": \"1808611083\", \"item_id\": \"7869640094\", \"price\": 47.59, \"options\": {\"pieces\": \"2000\", \"theme\": \"animals\", \"difficulty level\": \"expert\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"8886009523\", \"price\": 1944.02, \"options\": {\"strap material\": \"silicone\", \"dial color\": \"blue\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"9112290483\", \"price\": 1925.16, \"options\": {\"strap material\": \"metal\", \"dial color\": \"blue\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 3916.77, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_1a75e8796ca14d31a183063f827c"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_ccc8e6c53bef446291fb018c5ec0",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W3445693"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W3445693\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"144 Lakeview Drive\", \"address2\": \"Suite 925\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10228\"}, \"items\": [{\"name\": \"Sneakers\", \"product_id\": \"7471004230\", \"item_id\": \"6477915553\", \"price\": 186.45, \"options\": {\"size\": \"6\", \"color\": \"black\", \"material\": \"synthetic\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"2206116040\", \"price\": 209.91, \"options\": {\"size\": \"L\", \"color\": \"blue\", \"ventilation\": \"high\"}}, {\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"6341716129\", \"price\": 523.31, \"options\": {\"room size\": \"large\", \"filter type\": \"HEPA\", \"features\": \"smart sensors\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"870596657470\"], \"item_ids\": [\"6477915553\", \"2206116040\", \"6341716129\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 919.67, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_ccc8e6c53bef446291fb018c5ec0"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_5f1fa1a6d3c7474fa11d46f7ae4d",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W6729841"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W6729841\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"3076708684\", \"price\": 535.97, \"options\": {\"room size\": \"medium\", \"filter type\": \"HEPA\", \"features\": \"quiet operation\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 829.43, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_5f1fa1a6d3c7474fa11d46f7ae4d"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello Noah,\n\nI have located your account and reviewed your pending order **#W4219264**. \n\nIt looks like the handoff was cut off before including your new shipping address. Could you please provide the new address (street address, apt/suite, city, state, and zip code) that you would like order **#W4219264** updated to? \n\nOnce you provide the address, I will confirm the details with you before making the change."
+    },
+    {
+      "role": "user",
+      "content": "###TRANSFER###"
+    }
+  ]
+}
