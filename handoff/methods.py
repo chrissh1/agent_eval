@@ -11,7 +11,6 @@ from typing import Optional
 
 import tiktoken
 from pydantic import BaseModel, Field, field_validator
-
 from tau2.data_model.message import (
     AssistantMessage,
     Message,
@@ -79,6 +78,7 @@ class HandoffPacket(BaseModel):
     prompt_tokens: Optional[int] = None
     completion_tokens: Optional[int] = None
     cost: Optional[float] = None
+    generator_model: Optional[str] = None
     # Full conversation gives Agent 2 the original messages. Summaries do not.
     forward_messages: bool = False
 
@@ -192,6 +192,7 @@ def written_summary(
         prompt_tokens=usage.get("prompt_tokens"),
         completion_tokens=usage.get("completion_tokens"),
         cost=reply.cost,
+        generator_model=(reply.raw_data or {}).get("model"),
         forward_messages=False,
     )
 
@@ -250,6 +251,7 @@ def structured_summary(
         prompt_tokens=usage.get("prompt_tokens"),
         completion_tokens=usage.get("completion_tokens"),
         cost=reply.cost,
+        generator_model=(reply.raw_data or {}).get("model"),
         forward_messages=False,
     )
 

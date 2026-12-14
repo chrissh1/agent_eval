@@ -1,6 +1,6 @@
 # Paired handoff experiment · v1
 
-**Status — planned.** The source indexes and job lists are ready. The paired runner still needs to be implemented and tested. No new simulations have run. This document defines the protocol. The linked CSVs define the individual assignments.
+**Status — structured runs complete.** All four development pilots passed. The structured owner completed and scored 234 jobs across all seeds and both lengths. The [structured results](handoff/paired_runs/v1/analysis/structured_results.csv) contain one row per job. The latest local merge has 117 full references and 234 structured scores. The 234 written jobs remain with the written owner. The linked CSVs define individual jobs, and this document defines the protocol.
 
 **Question.** Given the same conversation up to Agent 1's first proposed database write, how do handoff format and length affect instruction retention, Agent 2's adherence, task success and cost?
 
@@ -10,7 +10,7 @@ The study compares multi-agent workflows. The original-agent continuation and GP
 
 ## 1. Divide the work
 
-Suggested split for three people, one seed per person. Each number links to a complete assignment. Claim a seed or individual CSVs in the team's shared tracker before launching. Use one owner per job and record the owner, code revision, status and any outstanding failures. Leave the CSVs unchanged.
+The structured owner takes all six structured CSVs (234 jobs). The written owner takes all six written CSVs (234 jobs). Each number links to a complete assignment. Coordinate shared quota before launching. Use one owner per job and record the owner, code revision, status and any outstanding failures. Leave the CSVs unchanged.
 
 | Seed | Full references | Written 120 | Written 400 | Structured 120 | Structured 400 | New jobs |
 |---|---:|---:|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ handoff/paired_runs/v1/seed-0/written-short/
     attempts.jsonl
 ```
 
-## 3. Implement the paired runner once
+## 3. Paired runner protocol
 
 Use the [retail evaluation split](handoff/data/tasks.json), τ-bench revision `768f3d8fe8528b4f32a5096f9ed008ae50f48ead`, model `gemini/gemini-3.8-flash`, temperature 0 and a 200-step continuation limit. Keep the same agent and customer policies, tools and seed handling. Record the actual model identifier returned when available. A seed identifies a trial and does not guarantee identical API output.
 
@@ -53,11 +53,46 @@ Use the [retail evaluation split](handoff/data/tasks.json), τ-bench revision `7
 
 ## 4. Test, pilot and launch
 
-- [ ] Write offline tests first. Cover different seeds of one task, all four branches of one source, a pause after a tool result, the three exclusions, bad hashes, future-message leakage, clipping, token caps, failed scoring, duplicate jobs and safe resume. Verify that no test calls the provider or changes the old trees.
-- [ ] Validate all 120 index rows and 468 job rows offline. Reconstruct 117 snapshots, reproduce their full handoff text and check the database hashes. Confirm four distinct conditions per eligible key and zero jobs for excluded keys.
-- [ ] Pilot all four conditions using the [development example](handoff/runs/full-gemini-3.8-flash/task-0-seed-0/simulation.json) in the pilot folder. Inspect inputs and first actions, test interruption and resume, and confirm the cost and rate limits. Exclude pilot results from analysis.
-- [ ] Before distributing jobs, add the tested commands for validation, pilot, launch, resume and merge here. Freeze the runner revision and settings. Coordinate concurrency across machines sharing quota. If the protocol changes after launch, use a new version folder and document the change.
-- [ ] Run only claimed jobs. Save completed stages atomically. Reuse a valid saved packet or simulation after interruption. Retry transient provider failures with bounded backoff, log attempts without secrets and pause on quota or credential failures. Retry scoring or labeling independently. Never reroll a valid low reward, transfer, customer stop or step-limit outcome. Quarantine conflicting artifacts for review.
+Run commands from the repository root with the τ-bench environment and the project Gemini key. These commands use the Unix file lock on each job’s attempt log. Keep the [runner](handoff/paired.py) and [input validator](handoff/paired_inputs.py) together with the matching handoff and resume code. The v1 runner fingerprint is `54861c0cb48e326804b0c617f3dbd1e9cd139cf825bf09bc2a222608243e083f`. Compare it across machines before spending API quota.
+
+Offline checks and selection preview
+
+```sh
+LITELLM_LOCAL_MODEL_COST_MAP=True tau2-bench/.venv/bin/python -B -m pytest -q handoff
+LITELLM_LOCAL_MODEL_COST_MAP=True tau2-bench/.venv/bin/python -B -m handoff.paired validate
+LITELLM_LOCAL_MODEL_COST_MAP=True tau2-bench/.venv/bin/python -B -m handoff.paired validate --method structured
+LITELLM_LOCAL_MODEL_COST_MAP=True tau2-bench/.venv/bin/python -B -m handoff.paired validate --csv handoff/paired_runs/v1/seed-0/structured-short/jobs.csv --task 1
+```
+
+Development pilot, already completed. The second command resumes from the saved handoffs. Live commands can incur charges for missing stages.
+
+```sh
+tau2-bench/.venv/bin/python -B -m handoff.paired pilot --workers 4 --until handoff
+tau2-bench/.venv/bin/python -B -m handoff.paired pilot --workers 4
+```
+
+Structured owner launch and resume
+
+```sh
+tau2-bench/.venv/bin/python -B -m handoff.paired run --method structured --workers 4
+```
+
+Use the same command to resume. One pool rotates across the six queues, with four active jobs total per invocation. The written owner substitutes `--method written`. For one CSV, replace the method selector with `--csv PATH` and optionally `--task ID`. Never start another pool over a running assignment. A quota or credential failure pauses new work. Resolve it before resuming. Stop with Ctrl-C to drain in-flight calls. Incomplete stages may repeat, and existing verified stages are reused. Inspect the job's `attempts.jsonl` for its last saved stage. Leave conflicting files isolated in place for review.
+
+The merger can rebuild [coverage](handoff/paired_runs/v1/analysis/coverage.json) without API calls. A nonzero exit is expected until both owners have delivered all valid results. An unfinished packet or absent simulation is missing, a saved simulation without a score is unscored, and a failed integrity check is invalid. The report covers task rewards. Requirement annotation and the statistical analysis in section 5 are separate.
+
+```sh
+LITELLM_LOCAL_MODEL_COST_MAP=True tau2-bench/.venv/bin/python -B -m handoff.paired merge
+```
+
+
+- [x] Write offline tests first. Cover different seeds of one task, all four branches of one source, a pause after a tool result, the three exclusions, bad hashes, future-message leakage, clipping, token caps, failed scoring, duplicate jobs and safe resume. Verify that no test calls the provider or changes the old trees.
+- [x] Validate all 120 index rows and 468 job rows offline. Reconstruct 117 snapshots, reproduce their full handoff text and check the database hashes. Confirm four distinct conditions per eligible key and zero jobs for excluded keys.
+- [x] Pilot all four conditions using the [development example](handoff/runs/full-gemini-3.8-flash/task-0-seed-0/simulation.json) in the pilot folder. Inspect inputs and first actions, test interruption and resume, and confirm the cost and rate limits. Exclude pilot results from analysis.
+- [x] Before distributing jobs, add the tested commands for validation, pilot, launch, resume and merge here. Freeze the runner revision and settings. Coordinate concurrency across machines sharing quota. If the protocol changes after launch, use a new version folder and document the change.
+- [x] Structured owner completed all six queues. Run only claimed jobs. Save completed stages atomically. Reuse a valid saved packet or simulation after interruption. Retry transient provider failures with bounded backoff, log attempts without secrets and pause on quota or credential failures. Retry scoring or labeling independently. Never reroll a valid low reward, transfer, customer stop or step-limit outcome. Quarantine conflicting artifacts for review.
+
+The structured batch finished in 1,544 seconds with four workers. Both lengths earned 103 of 117 benchmark successes. They differed on four histories, two in each direction. The CSV’s `observed_cost_usd` sums packet generation and post-handoff agent and customer message costs from stored usage (about $6.52 across both lengths). It excludes historical messages, pilots and the assertion judge. Treat this as an estimate. The benchmark scores are separate from human requirement labels.
 
 ## 5. Evaluate and merge
 

@@ -28,9 +28,11 @@ class ResumeOrchestrator(Orchestrator):
         agent_history: list[Message],
         incoming: Message,
         handoff_message: Message | None = None,
+        expected_hash: str | None = None,
         **kwargs,
     ):
         super().__init__(*args, **kwargs)
+        self._expected_hash = expected_hash
         self._user_history = user_history
         self._agent_history = agent_history
         self._incoming = incoming
@@ -49,6 +51,11 @@ class ResumeOrchestrator(Orchestrator):
             ),
             message_history=[],
         )
+        if (
+            self._expected_hash is not None
+            and self.environment.get_db_hash() != self._expected_hash
+        ):
+            raise RuntimeError("Resumed database does not match the snapshot")
         if self.seed is not None:
             self.agent.set_seed(self.seed)
             self.user.set_seed(self.seed)
@@ -94,6 +101,42 @@ def resume_with_handoff(
     environment: Environment,
 ) -> SimulationRun:
     """Run a new agent from the handoff. The customer keeps the saved history."""
+    return resume_snapshot(
+        paused.task,
+        snapshot,
+        packet,
+        environment,
+        model=paused.agent.llm,
+        llm_args=paused.agent.llm_args,
+        user_model=paused.user.llm,
+        user_args=paused.user.llm_args,
+        max_steps=paused.max_steps,
+        seed=paused.seed,
+    )
+
+
+def handoff_content(packet: HandoffPacket) -> str:
+    return (
+        "Another agent started this request and handed it to you. "
+        "Use only the following handoff, then finish the customer's request.\n\n"
+        f"{packet.text}"
+    )
+
+
+def resume_snapshot(
+    task,
+    snapshot: Snapshot,
+    packet: HandoffPacket,
+    environment: Environment,
+    *,
+    model,
+    llm_args,
+    user_model,
+    user_args,
+    max_steps,
+    seed,
+) -> SimulationRun:
+    """Restore only the pre-write history and start a fresh continuation."""
     from tau2.runner.build import build_agent, build_user
 
     if not snapshot.paused:
@@ -110,32 +153,25 @@ def resume_with_handoff(
     else:
         incoming = UserMessage(
             role="user",
-            content=(
-                "Another agent started this request and handed it to you. "
-                "Use only the following handoff, then finish the customer's request.\n\n"
-                f"{packet.text}"
-            ),
+            content=handoff_content(packet),
         )
         agent_history = []
         handoff_message = incoming
         user_history = history
 
-    task = paused.task
-    model = paused.agent.llm
-    llm_args = dict(paused.agent.llm_args or {})
     agent = build_agent(
         "llm_agent",
         environment,
         llm=model,
-        llm_args=llm_args,
+        llm_args=dict(llm_args or {}),
         task=task,
     )
     user = build_user(
         "user_simulator",
         environment,
         task,
-        llm=paused.user.llm,
-        llm_args=dict(paused.user.llm_args or {}),
+        llm=user_model,
+        llm_args=dict(user_args or {}),
     )
     orchestrator = ResumeOrchestrator(
         domain=environment.get_domain_name(),
@@ -143,19 +179,12 @@ def resume_with_handoff(
         user=user,
         environment=environment,
         task=task,
-        max_steps=paused.max_steps,
-        seed=paused.seed,
+        max_steps=max_steps,
+        seed=seed,
+        expected_hash=snapshot.db_hash,
         user_history=user_history,
         agent_history=agent_history,
         incoming=incoming,
         handoff_message=handoff_message,
     )
-    expected_hash = snapshot.db_hash
-    orchestrator.initialize()
-    actual_hash = orchestrator.environment.get_db_hash()
-    if actual_hash != expected_hash:
-        raise RuntimeError(
-            "Resumed database does not match the snapshot "
-            f"({actual_hash} != {expected_hash})."
-        )
     return orchestrator.run()
