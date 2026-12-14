@@ -54,7 +54,9 @@ The last two columns are sensitivity checks on the 105 matched pairs. They leave
 
 Use the [evidence index](review_index.csv) and [evaluation scenarios](../data/tasks.json) for independent review. Each evidence file separates the delivered handoff from the subsequent conversation, tool calls and results. For summaries, `before_handoff` is context available to the reviewer. Agent 2 saw only the handoff. Full conversation uses the actual history, including tool results. The proposed write is not evidence of execution.
 
-Two annotators can independently identify individual actions and outcome-changing constraints, resolve disagreements, then compare each kept requirement with the delivered handoff and the tool results. The existing annotation candidates are sentence-level suggestions, so split multi-item requests and check for omitted actions. Keep human decisions separate from the provisional files.
+Two annotators can independently identify individual actions and outcome-changing constraints, resolve disagreements, then compare each kept requirement with the delivered handoff and the tool results. The existing annotation candidates are sentence-level suggestions, so split multi-item requests and check for omitted actions. Keep human decisions separate from the provisional files. Human overrides and
+spot-checks live in [human/](human/), with documented corrections in
+[human/corrections.json](human/corrections.json).
 
 ### Cases worth checking
 
