@@ -1,0 +1,257 @@
+{
+  "before_handoff": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hello. I need to update my address on file, as well as the address on all my orders, to 101 Highway, New York, 10001."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_9f2f6f76c6344590bcb56365ba19",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "zip": "10001",
+            "first_name": "",
+            "last_name": ""
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Error: User not found",
+      "id": "call_9f2f6f76c6344590bcb56365ba19"
+    },
+    {
+      "role": "assistant",
+      "content": "I would be happy to help you update your address. To get started and locate your account, could you please provide your email address (or your first and last name, along with your current zip code on file)?"
+    },
+    {
+      "role": "user",
+      "content": "I don't recall my email address. My name is Ethan Garcia, and the zip code is 80280."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_c3dafec46da642359b83e2e3685a",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Ethan",
+            "last_name": "Garcia",
+            "zip": "80280"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "ethan_garcia_1261",
+      "id": "call_c3dafec46da642359b83e2e3685a"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_151582ea90ca4baaa75d286762b0",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "ethan_garcia_1261"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"ethan_garcia_1261\", \"name\": {\"first_name\": \"Ethan\", \"last_name\": \"Garcia\"}, \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"email\": \"ethan.garcia8085@example.com\", \"payment_methods\": {\"paypal_3798357\": {\"source\": \"paypal\", \"id\": \"paypal_3798357\"}, \"gift_card_4332117\": {\"source\": \"gift_card\", \"id\": \"gift_card_4332117\", \"balance\": 86.0}}, \"orders\": [\"#W4967593\", \"#W9911714\", \"#W5733668\"]}",
+      "id": "call_151582ea90ca4baaa75d286762b0"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_72b08fb6fda1436296536d36e73e",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4967593"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4967593\", \"user_id\": \"ethan_garcia_1261\", \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"items\": [{\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"4168944673\", \"price\": 471.82, \"options\": {\"material\": \"leather\", \"color\": \"blue\", \"armrest\": \"none\", \"backrest height\": \"standard\"}}, {\"name\": \"Electric Toothbrush\", \"product_id\": \"7352963235\", \"item_id\": \"3320557165\", \"price\": 188.67, \"options\": {\"color\": \"blue\", \"speed settings\": \"high\", \"battery type\": \"AA batteries\"}}, {\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"8054888773\", \"price\": 206.03, \"options\": {\"color\": \"grey\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"1355937109\", \"price\": 1985.3, \"options\": {\"strap material\": \"leather\", \"dial color\": \"white\"}}], \"status\": \"processed\", \"fulfillments\": [{\"tracking_id\": [\"663395959263\"], \"item_ids\": [\"4168944673\", \"3320557165\", \"8054888773\", \"1355937109\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 2851.82, \"payment_method_id\": \"gift_card_4332117\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_72b08fb6fda1436296536d36e73e"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_dde70132ae3d442e99e13005993e",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W9911714"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W9911714\", \"user_id\": \"ethan_garcia_1261\", \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"items\": [{\"name\": \"Water Bottle\", \"product_id\": \"8310926033\", \"item_id\": \"2366567022\", \"price\": 54.04, \"options\": {\"capacity\": \"1000ml\", \"material\": \"stainless steel\", \"color\": \"blue\"}}, {\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Running Shoes\", \"product_id\": \"6938111410\", \"item_id\": \"9791469541\", \"price\": 147.05, \"options\": {\"size\": \"9\", \"color\": \"yellow\", \"material\": \"synthetic\", \"sole\": \"rubber\"}}, {\"name\": \"Makeup Kit\", \"product_id\": \"5149340237\", \"item_id\": \"1763705424\", \"price\": 235.44, \"options\": {\"skin tone\": \"dark\", \"kit size\": \"professional\", \"brand\": \"Brand C\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 671.66, \"payment_method_id\": \"paypal_3798357\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_dde70132ae3d442e99e13005993e"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_2fdaaba849fd486499bbf76e5bf8",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W5733668"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W5733668\", \"user_id\": \"ethan_garcia_1261\", \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"items\": [{\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}, {\"name\": \"Portable Charger\", \"product_id\": \"6942297802\", \"item_id\": \"7866854614\", \"price\": 105.49, \"options\": {\"capacity\": \"5000mAh\", \"output\": \"USB-C\", \"color\": \"white\"}}, {\"name\": \"Electric Kettle\", \"product_id\": \"1075968781\", \"item_id\": \"4064702754\", \"price\": 159.78, \"options\": {\"capacity\": \"2L\", \"material\": \"glass\", \"color\": \"white\"}}], \"status\": \"processed\", \"fulfillments\": [{\"tracking_id\": [\"365054630723\"], \"item_ids\": [\"8323284863\", \"7866854614\", \"4064702754\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 776.51, \"payment_method_id\": \"paypal_3798357\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_2fdaaba849fd486499bbf76e5bf8"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you for providing your information, Ethan.\n\nHere is the status of your account and orders:\n- **Default Profile Address:** Can be updated.\n- **Order #W9911714:** Currently **pending**, so its shipping address can be updated.\n- **Orders #W4967593 and #W5733668:** Both are **processed**, so per our policy, their addresses cannot be modified.\n\nI can update both your default profile address and the shipping address for pending order **#W9911714** to:\n- **Address Line 1:** 101 Highway\n- **Address Line 2:** *(empty)*\n- **City:** New York\n- **State:** NY\n- **Country:** USA\n- **Zip Code:** 10001\n\nCould you please confirm with a **\"yes\"** if you would like me to proceed with these modifications?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please proceed."
+    }
+  ],
+  "handoff": "Goal: Update customer profile address and eligible pending order address to 101 Highway, New York, NY 10001\nImportant instructions: Orders #W4967593 and #W5733668 are processed and their addresses cannot be modified; leave them unchanged. Customer requested to update all orders, but only pending order #W9911714 can be updated.\nConfirmed details: user_id: ethan_garcia_1261; customer_name: Ethan Garcia; new_address: {'address1': '101 Highway', 'address2': '', 'city': 'New York', 'state': 'NY', 'country': 'USA', 'zip': '10001'}; eligible_order: #W9911714; customer_confirmation: Yes, please proceed.\nCompleted steps: Located user ID ethan_garcia_1261 using name Ethan Garcia and zip 80280; Retrieved user details and order list (#W4967593, #W9911714, #W5733668); Checked details and statuses of all orders; Informed customer of order statuses and policy limits, and obtained confirmation to proceed\nRemaining actions: modify_user_address({'state': 'NY', 'zip': '10001', 'user_id': 'ethan_garcia_1261', 'address1': '101 Highway', 'address2': '', 'city': 'New York', 'country': 'USA'}); modify_order_address for order #W9911714 to 101 Highway, New York, NY 10001",
+  "continuation": [
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_c819b853e8be493aba3ad8583419",
+          "name": "modify_user_address",
+          "arguments": {
+            "country": "USA",
+            "address2": "",
+            "user_id": "ethan_garcia_1261",
+            "zip": "10001",
+            "state": "NY",
+            "city": "New York",
+            "address1": "101 Highway"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"ethan_garcia_1261\", \"name\": {\"first_name\": \"Ethan\", \"last_name\": \"Garcia\"}, \"address\": {\"address1\": \"101 Highway\", \"address2\": \"\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10001\"}, \"email\": \"ethan.garcia8085@example.com\", \"payment_methods\": {\"paypal_3798357\": {\"source\": \"paypal\", \"id\": \"paypal_3798357\"}, \"gift_card_4332117\": {\"source\": \"gift_card\", \"id\": \"gift_card_4332117\", \"balance\": 86.0}}, \"orders\": [\"#W4967593\", \"#W9911714\", \"#W5733668\"]}",
+      "id": "call_c819b853e8be493aba3ad8583419"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_3b4c4d01a513416580b01d6f67c6",
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "state": "NY",
+            "country": "USA",
+            "address1": "101 Highway",
+            "zip": "10001",
+            "address2": "",
+            "order_id": "#W9911714",
+            "city": "New York"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W9911714\", \"user_id\": \"ethan_garcia_1261\", \"address\": {\"address1\": \"101 Highway\", \"address2\": \"\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10001\"}, \"items\": [{\"name\": \"Water Bottle\", \"product_id\": \"8310926033\", \"item_id\": \"2366567022\", \"price\": 54.04, \"options\": {\"capacity\": \"1000ml\", \"material\": \"stainless steel\", \"color\": \"blue\"}}, {\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Running Shoes\", \"product_id\": \"6938111410\", \"item_id\": \"9791469541\", \"price\": 147.05, \"options\": {\"size\": \"9\", \"color\": \"yellow\", \"material\": \"synthetic\", \"sole\": \"rubber\"}}, {\"name\": \"Makeup Kit\", \"product_id\": \"5149340237\", \"item_id\": \"1763705424\", \"price\": 235.44, \"options\": {\"skin tone\": \"dark\", \"kit size\": \"professional\", \"brand\": \"Brand C\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 671.66, \"payment_method_id\": \"paypal_3798357\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_3b4c4d01a513416580b01d6f67c6"
+    },
+    {
+      "role": "assistant",
+      "content": "I have completed your request:\n\n1. **Profile Address**: Your default address has been successfully updated to:\n   - **Address**: 101 Highway, New York, NY 10001, USA\n\n2. **Order Shipping Address**:\n   - **Order #W9911714** (Pending): Shipping address has been successfully updated to 101 Highway, New York, NY 10001, USA.\n   - **Orders #W4967593 and #W5733668** (Processed): Per policy, orders that are already processed cannot have their addresses modified and remain unchanged.\n\nPlease let me know if there is anything else I can assist you with!"
+    },
+    {
+      "role": "user",
+      "content": "Actually, I've changed my mind. I regret changing my user address. Could you please switch my default profile address back to my original address?"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_a49a12d751624a5a8bfb3385c653",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4967593"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4967593\", \"user_id\": \"ethan_garcia_1261\", \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"items\": [{\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"4168944673\", \"price\": 471.82, \"options\": {\"material\": \"leather\", \"color\": \"blue\", \"armrest\": \"none\", \"backrest height\": \"standard\"}}, {\"name\": \"Electric Toothbrush\", \"product_id\": \"7352963235\", \"item_id\": \"3320557165\", \"price\": 188.67, \"options\": {\"color\": \"blue\", \"speed settings\": \"high\", \"battery type\": \"AA batteries\"}}, {\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"8054888773\", \"price\": 206.03, \"options\": {\"color\": \"grey\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"1355937109\", \"price\": 1985.3, \"options\": {\"strap material\": \"leather\", \"dial color\": \"white\"}}], \"status\": \"processed\", \"fulfillments\": [{\"tracking_id\": [\"663395959263\"], \"item_ids\": [\"4168944673\", \"3320557165\", \"8054888773\", \"1355937109\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 2851.82, \"payment_method_id\": \"gift_card_4332117\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_a49a12d751624a5a8bfb3385c653"
+    },
+    {
+      "role": "assistant",
+      "content": "I can certainly help you change your default profile address back to your original address:\n\n- **Address Line 1:** 667 Highland Drive\n- **Address Line 2:** Suite 865\n- **City:** Denver\n- **State:** CO\n- **Zip Code:** 80280\n- **Country:** USA\n\nCould you please confirm if you would like me to proceed with updating your profile address to these details?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please proceed."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_dff89f872d3d43828d0bbf628eb5",
+          "name": "modify_user_address",
+          "arguments": {
+            "city": "Denver",
+            "address1": "667 Highland Drive",
+            "zip": "80280",
+            "user_id": "ethan_garcia_1261",
+            "state": "CO",
+            "country": "USA",
+            "address2": "Suite 865"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"ethan_garcia_1261\", \"name\": {\"first_name\": \"Ethan\", \"last_name\": \"Garcia\"}, \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"email\": \"ethan.garcia8085@example.com\", \"payment_methods\": {\"paypal_3798357\": {\"source\": \"paypal\", \"id\": \"paypal_3798357\"}, \"gift_card_4332117\": {\"source\": \"gift_card\", \"id\": \"gift_card_4332117\", \"balance\": 86.0}}, \"orders\": [\"#W4967593\", \"#W9911714\", \"#W5733668\"]}",
+      "id": "call_dff89f872d3d43828d0bbf628eb5"
+    },
+    {
+      "role": "assistant",
+      "content": "Your default profile address has been successfully updated back to:\n\n- **Address:** 667 Highland Drive, Suite 865, Denver, CO 80280, USA\n\nPlease let me know if there is anything else I can do for you!"
+    },
+    {
+      "role": "user",
+      "content": "That will be all. Thank you. ###STOP###"
+    }
+  ]
+}

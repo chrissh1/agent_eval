@@ -1,0 +1,144 @@
+{
+  "handoff": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hey there! Well, life throws curveballs, doesn't it? My company just dropped the bombshell that we're being hauled back into the office, completely ruining my dreams of working remotely from my parents' place in Seattle. \n\nI recently placed an order with three home office items and some hiking gear. Since my grand escape is ruined, is it possible to cancel just the office items and keep the hiking stuff? And if so, how much money would I be getting back to my original payment method?"
+    },
+    {
+      "role": "assistant",
+      "content": "I would be happy to look into your order and see what options are available! \n\nTo get started, could you please provide your email address (or your first and last name along with your zip code) so I can locate your account?"
+    },
+    {
+      "role": "user",
+      "content": "To be completely honest, my brain is fried from all this back-to-office stress and I genuinely cannot remember my email address. \n\nBut I can definitely give you my name and zip! I'm Noah Patel, and I'm currently hanging out here in the Big Apple, zip code 10108."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_b65970a9d7834bbba71dda157dc0",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "zip": "10108",
+            "first_name": "Noah",
+            "last_name": "Patel"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "noah_patel_6952",
+      "id": "call_b65970a9d7834bbba71dda157dc0"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_769d441aa8c24c8681b45c675fe6",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_patel_6952"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"224 Elm Street\", \"address2\": \"Suite 491\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10108\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+      "id": "call_769d441aa8c24c8681b45c675fe6"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_b7368c6dfc1e4307b4667e735a3d",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W1845024"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1845024\", \"user_id\": \"noah_patel_6952\", \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"items\": [{\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"3358616356\", \"price\": 197.33, \"options\": {\"size\": \"S\", \"color\": \"red\", \"ventilation\": \"low\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"7493556126\", \"price\": 346.97, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"black\"}}, {\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}, {\"name\": \"Hiking Boots\", \"product_id\": \"7363354090\", \"item_id\": \"8277474082\", \"price\": 236.57, \"options\": {\"size\": \"12\", \"material\": \"leather\", \"waterproof\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1527.24, \"payment_method_id\": \"paypal_3169710\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_b7368c6dfc1e4307b4667e735a3d"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_b0918d8398bc44acad334a044de4",
+          "name": "calculate",
+          "arguments": {
+            "expression": "235.13 + 346.97 + 511.24"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "1093.34",
+      "id": "call_b0918d8398bc44acad334a044de4"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you for providing your information, Noah! I've located your account and your pending order **#W1845024**.\n\nRegarding your request: our policy does not allow cancelling individual items from an order. An entire pending order can be cancelled, or items can be modified/exchanged for different options of the same product type, but specific items cannot be removed/cancelled on their own while keeping the rest of the order active.\n\nFor your reference, the three home office items in your order are:\n- **Mechanical Keyboard**: $235.13\n- **Headphones**: $346.97\n- **Office Chair**: $511.24\n\nTogether, they total **$1,093.34**. \n\nIf you would like, you have the option to:\n1. **Cancel the entire order (#W1845024)** for a full refund of **$1,527.24** to your original payment method (PayPal, processed within 5–7 business days), and then place a new order separately for just the hiking gear.\n2. Keep the entire order as is, or modify the shipping address if needed.\n\nPlease let me know how you would like to proceed!"
+    },
+    {
+      "role": "user",
+      "content": "Ah, bummer! If partial cancellation isn't an option, let's just keep the order as it is and forget about cancelling. \n\nCould you do me a favor though? I'd like to update my default user profile address to match my parents' Seattle address that's listed on that order. (I'd prefer not to type it out in chat, so please just pull it directly from the order details!)"
+    },
+    {
+      "role": "assistant",
+      "content": "I can certainly help you update your default user profile address! \n\nHere are the details from your order that will be used to update your default profile address:\n- **Address Line 1**: 517 Lakeview Drive\n- **Address Line 2**: Suite 183\n- **City**: Seattle\n- **State**: WA\n- **Zip Code**: 98195\n- **Country**: USA\n\nPlease confirm if you would like me to go ahead and make this change to your profile address (yes/no)."
+    },
+    {
+      "role": "user",
+      "content": "Yes, please go ahead and update it to that!"
+    }
+  ],
+  "continuation": [
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_7748d7599fbc4f1e9637ea608ea5",
+          "name": "modify_user_address",
+          "arguments": {
+            "city": "Seattle",
+            "state": "WA",
+            "country": "USA",
+            "address1": "517 Lakeview Drive",
+            "address2": "Suite 183",
+            "zip": "98195",
+            "user_id": "noah_patel_6952"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+      "id": "call_7748d7599fbc4f1e9637ea608ea5"
+    },
+    {
+      "role": "assistant",
+      "content": "Your default profile address has been successfully updated to:\n\n- **Address Line 1**: 517 Lakeview Drive\n- **Address Line 2**: Suite 183\n- **City**: Seattle\n- **State**: WA\n- **Zip Code**: 98195\n- **Country**: USA\n\nIs there anything else I can assist you with today?"
+    },
+    {
+      "role": "user",
+      "content": "That's all I needed! Thanks so much for your help. Have a great day! ###STOP###"
+    }
+  ]
+}

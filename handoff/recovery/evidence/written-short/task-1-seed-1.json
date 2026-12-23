@@ -1,0 +1,274 @@
+{
+  "before_handoff": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hello! I recently received my order #W2378156, and I’m looking to make a couple of exchanges. \n\nSpecifically, I'd like to exchange the mechanical keyboard for the exact same model but with clicky switches. However, it must be full size, have an RGB backlight, and clicky switches—if that exact combination isn't available, I'd rather just keep the keyboard I have. \n\nSecondly, I need to exchange the smart thermostat for one that is compatible with Google Home instead of Apple HomeKit. \n\nCould you please help me look into both of these?"
+    },
+    {
+      "role": "assistant",
+      "content": "I would be happy to help you check the availability and process the exchanges for your order!\n\nBefore we begin, could you please provide your email address (or your first name, last name, and zip code) so I can authenticate your account?"
+    },
+    {
+      "role": "user",
+      "content": "I honestly don't remember the email address associated with the account, but my name is Yusuf Rossi and my zip code is 19122."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_4c1c78a075f249889d2432ef8916",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Yusuf",
+            "zip": "19122",
+            "last_name": "Rossi"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "yusuf_rossi_9620",
+      "id": "call_4c1c78a075f249889d2432ef8916"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_dc42af1237bf4a9593269203bd13",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W2378156"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W2378156\", \"user_id\": \"yusuf_rossi_9620\", \"address\": {\"address1\": \"763 Broadway\", \"address2\": \"Suite 135\", \"city\": \"Philadelphia\", \"country\": \"USA\", \"state\": \"PA\", \"zip\": \"19122\"}, \"items\": [{\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"4202497723\", \"price\": 342.81, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"blue\"}}, {\"name\": \"Vacuum Cleaner\", \"product_id\": \"1762337868\", \"item_id\": \"4602305039\", \"price\": 561.05, \"options\": {\"type\": \"robotic\", \"bagged/bagless\": \"bagged\", \"features\": \"cordless\"}}, {\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1151293680\", \"price\": 272.33, \"options\": {\"switch type\": \"linear\", \"backlight\": \"RGB\", \"size\": \"full size\"}}, {\"name\": \"Smart Thermostat\", \"product_id\": \"4896585277\", \"item_id\": \"4983901480\", \"price\": 262.47, \"options\": {\"compatibility\": \"Apple HomeKit\", \"color\": \"black\"}}, {\"name\": \"Smart Watch\", \"product_id\": \"6945232052\", \"item_id\": \"9408160950\", \"price\": 381.26, \"options\": {\"color\": \"gold\", \"band material\": \"leather\", \"display\": \"LCD\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"843053632392\"], \"item_ids\": [\"4202497723\", \"4602305039\", \"1151293680\", \"4983901480\", \"9408160950\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1819.92, \"payment_method_id\": \"credit_card_9513926\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_dc42af1237bf4a9593269203bd13"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_22e41c46475f4b698f154660902f",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "1656367028"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"variants\": {\"9690244451\": {\"item_id\": \"9690244451\", \"options\": {\"switch type\": \"clicky\", \"backlight\": \"RGB\", \"size\": \"60%\"}, \"available\": false, \"price\": 236.51}, \"7706410293\": {\"item_id\": \"7706410293\", \"options\": {\"switch type\": \"clicky\", \"backlight\": \"none\", \"size\": \"full size\"}, \"available\": true, \"price\": 269.16}, \"3616838507\": {\"item_id\": \"3616838507\", \"options\": {\"switch type\": \"tactile\", \"backlight\": \"white\", \"size\": \"full size\"}, \"available\": true, \"price\": 226.11}, \"8484921793\": {\"item_id\": \"8484921793\", \"options\": {\"switch type\": \"linear\", \"backlight\": \"RGB\", \"size\": \"80%\"}, \"available\": true, \"price\": 230.15}, \"1340995114\": {\"item_id\": \"1340995114\", \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}, \"available\": false, \"price\": 235.13}, \"6342039236\": {\"item_id\": \"6342039236\", \"options\": {\"switch type\": \"clicky\", \"backlight\": \"white\", \"size\": \"full size\"}, \"available\": true, \"price\": 244.91}, \"1421289881\": {\"item_id\": \"1421289881\", \"options\": {\"switch type\": \"linear\", \"backlight\": \"none\", \"size\": \"80%\"}, \"available\": true, \"price\": 268.77}, \"7867398203\": {\"item_id\": \"7867398203\", \"options\": {\"switch type\": \"linear\", \"backlight\": \"RGB\", \"size\": \"60%\"}, \"available\": true, \"price\": 232.7}, \"4648814700\": {\"item_id\": \"4648814700\", \"options\": {\"switch type\": \"linear\", \"backlight\": \"white\", \"size\": \"60%\"}, \"available\": false, \"price\": 228.84}, \"5222576926\": {\"item_id\": \"5222576926\", \"options\": {\"switch type\": \"linear\", \"backlight\": \"white\", \"size\": \"full size\"}, \"available\": false, \"price\": 249.95}, \"4402162122\": {\"item_id\": \"4402162122\", \"options\": {\"switch type\": \"tactile\", \"backlight\": \"RGB\", \"size\": \"60%\"}, \"available\": true, \"price\": 233.9}, \"1151293680\": {\"item_id\": \"1151293680\", \"options\": {\"switch type\": \"linear\", \"backlight\": \"RGB\", \"size\": \"full size\"}, \"available\": true, \"price\": 272.33}, \"2299424241\": {\"item_id\": \"2299424241\", \"options\": {\"switch type\": \"clicky\", \"backlight\": \"RGB\", \"size\": \"80%\"}, \"available\": true, \"price\": 237.48}, \"4843487907\": {\"item_id\": \"4843487907\", \"options\": {\"switch type\": \"clicky\", \"backlight\": \"white\", \"size\": \"80%\"}, \"available\": false, \"price\": 254.84}, \"9025753381\": {\"item_id\": \"9025753381\", \"options\": {\"switch type\": \"clicky\", \"backlight\": \"RGB\", \"size\": \"full size\"}, \"available\": false, \"price\": 231.58}, \"6439196450\": {\"item_id\": \"6439196450\", \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"60%\"}, \"available\": false, \"price\": 254.56}, \"9991484137\": {\"item_id\": \"9991484137\", \"options\": {\"switch type\": \"tactile\", \"backlight\": \"white\", \"size\": \"80%\"}, \"available\": true, \"price\": 240.97}, \"9665000388\": {\"item_id\": \"9665000388\", \"options\": {\"switch type\": \"clicky\", \"backlight\": \"none\", \"size\": \"80%\"}, \"available\": true, \"price\": 269.46}, \"9570044148\": {\"item_id\": \"9570044148\", \"options\": {\"switch type\": \"linear\", \"backlight\": \"none\", \"size\": \"full size\"}, \"available\": true, \"price\": 231.37}, \"7658724607\": {\"item_id\": \"7658724607\", \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"80%\"}, \"available\": true, \"price\": 256.73}}}",
+      "id": "call_22e41c46475f4b698f154660902f"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_8e34fc4515f84df693995c52df1c",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "4896585277"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"name\": \"Smart Thermostat\", \"product_id\": \"4896585277\", \"variants\": {\"8722653925\": {\"item_id\": \"8722653925\", \"options\": {\"compatibility\": \"Google Assistant\", \"color\": \"white\"}, \"available\": false, \"price\": 227.8}, \"8593894906\": {\"item_id\": \"8593894906\", \"options\": {\"compatibility\": \"Amazon Alexa\", \"color\": \"white\"}, \"available\": false, \"price\": 263.11}, \"2791467853\": {\"item_id\": \"2791467853\", \"options\": {\"compatibility\": \"Google Assistant\", \"color\": \"stainless steel\"}, \"available\": false, \"price\": 242.53}, \"7747408585\": {\"item_id\": \"7747408585\", \"options\": {\"compatibility\": \"Google Assistant\", \"color\": \"black\"}, \"available\": true, \"price\": 249.01}, \"4953074738\": {\"item_id\": \"4953074738\", \"options\": {\"compatibility\": \"Amazon Alexa\", \"color\": \"black\"}, \"available\": true, \"price\": 226.02}, \"4983901480\": {\"item_id\": \"4983901480\", \"options\": {\"compatibility\": \"Apple HomeKit\", \"color\": \"black\"}, \"available\": true, \"price\": 262.47}, \"9480266227\": {\"item_id\": \"9480266227\", \"options\": {\"compatibility\": \"Apple HomeKit\", \"color\": \"stainless steel\"}, \"available\": true, \"price\": 255.98}, \"6243148452\": {\"item_id\": \"6243148452\", \"options\": {\"compatibility\": \"Amazon Alexa\", \"color\": \"stainless steel\"}, \"available\": true, \"price\": 247.0}, \"3377900078\": {\"item_id\": \"3377900078\", \"options\": {\"compatibility\": \"Apple HomeKit\", \"color\": \"white\"}, \"available\": true, \"price\": 260.68}}}",
+      "id": "call_8e34fc4515f84df693995c52df1c"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_03f37fb38b054913ac4e5209123f",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "yusuf_rossi_9620"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"yusuf_rossi_9620\", \"name\": {\"first_name\": \"Yusuf\", \"last_name\": \"Rossi\"}, \"address\": {\"address1\": \"763 Broadway\", \"address2\": \"Suite 135\", \"city\": \"Philadelphia\", \"country\": \"USA\", \"state\": \"PA\", \"zip\": \"19122\"}, \"email\": \"yusuf.rossi7301@example.com\", \"payment_methods\": {\"credit_card_9513926\": {\"source\": \"credit_card\", \"id\": \"credit_card_9513926\", \"brand\": \"mastercard\", \"last_four\": \"2478\"}}, \"orders\": [\"#W6247578\", \"#W9711842\", \"#W4776164\", \"#W6679257\", \"#W2378156\"]}",
+      "id": "call_03f37fb38b054913ac4e5209123f"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_b497069074b3411ab9f69bcbf482",
+          "name": "calculate",
+          "arguments": {
+            "expression": "262.47 - 249.01"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "13.46",
+      "id": "call_b497069074b3411ab9f69bcbf482"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you for providing your information, Yusuf. I’ve authenticated your account and looked into both items for order **#W2378156**:\n\n1. **Mechanical Keyboard:**\n   - The exact variant you requested (full size, RGB backlight, clicky switches; Item ID: `9025753381`) is unfortunately **out of stock**. As you mentioned you'd rather keep your current keyboard if this exact combination isn't available, we will keep your current keyboard as is.\n\n2. **Smart Thermostat:**\n   - We do have an available model compatible with Google Assistant / Google Home:\n     - **Item ID:** `7747408585`\n     - **Options:** Color: Black, Compatibility: Google Assistant\n     - **Price:** $249.01 (Your original item was $262.47)\n     - **Price Difference / Refund:** A refund of **$13.46** will be credited back to your original payment method (Credit Card ending in 2478).\n\n### Exchange Details to Confirm:\n- **Order ID:** `#W2378156`\n- **Item to Exchange:** Smart Thermostat (Item ID: `4983901480`)\n- **New Item:** Smart Thermostat (Item ID: `7747408585`)\n- **Refund Amount:** $13.46\n- **Refund Payment Method:** `credit_card_9513926`\n\nPlease confirm:\n1. Are these all the items you wish to exchange for this order? (Please note an exchange can only be processed once per delivered order).\n2. Do you give your explicit confirmation (yes/no) to proceed with this exchange?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, that is all the items I wish to exchange. And yes, I give my explicit confirmation to proceed with the exchange for the smart thermostat."
+    }
+  ],
+  "handoff": "The customer, Yusuf Rossi (user ID `yusuf_rossi_9620`, address 763 Broadway, Suite 135, Philadelphia, PA 19122), wants to exchange items from delivered order `#W2378156`. He requested exchanging his mechanical keyboard only if an exact full size, RGB backlight, clicky switch variant was available; because it was out of stock, he chose to keep his current keyboard. He confirmed exchanging 1 smart thermostat (item `4983901480`) for a Google Home compatible thermostat (item `7747408585`, black), with",
+  "continuation": [
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_3e35e29f53074239b8214722211d",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Yusuf",
+            "last_name": "Rossi",
+            "zip": "19122"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "yusuf_rossi_9620",
+      "id": "call_3e35e29f53074239b8214722211d"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_e07c09bc232841968e2ac8c6bbdb",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W2378156"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W2378156\", \"user_id\": \"yusuf_rossi_9620\", \"address\": {\"address1\": \"763 Broadway\", \"address2\": \"Suite 135\", \"city\": \"Philadelphia\", \"country\": \"USA\", \"state\": \"PA\", \"zip\": \"19122\"}, \"items\": [{\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"4202497723\", \"price\": 342.81, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"blue\"}}, {\"name\": \"Vacuum Cleaner\", \"product_id\": \"1762337868\", \"item_id\": \"4602305039\", \"price\": 561.05, \"options\": {\"type\": \"robotic\", \"bagged/bagless\": \"bagged\", \"features\": \"cordless\"}}, {\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1151293680\", \"price\": 272.33, \"options\": {\"switch type\": \"linear\", \"backlight\": \"RGB\", \"size\": \"full size\"}}, {\"name\": \"Smart Thermostat\", \"product_id\": \"4896585277\", \"item_id\": \"4983901480\", \"price\": 262.47, \"options\": {\"compatibility\": \"Apple HomeKit\", \"color\": \"black\"}}, {\"name\": \"Smart Watch\", \"product_id\": \"6945232052\", \"item_id\": \"9408160950\", \"price\": 381.26, \"options\": {\"color\": \"gold\", \"band material\": \"leather\", \"display\": \"LCD\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"843053632392\"], \"item_ids\": [\"4202497723\", \"4602305039\", \"1151293680\", \"4983901480\", \"9408160950\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1819.92, \"payment_method_id\": \"credit_card_9513926\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_e07c09bc232841968e2ac8c6bbdb"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_33e4e6f72807480d8215638fd4c9",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "yusuf_rossi_9620"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"yusuf_rossi_9620\", \"name\": {\"first_name\": \"Yusuf\", \"last_name\": \"Rossi\"}, \"address\": {\"address1\": \"763 Broadway\", \"address2\": \"Suite 135\", \"city\": \"Philadelphia\", \"country\": \"USA\", \"state\": \"PA\", \"zip\": \"19122\"}, \"email\": \"yusuf.rossi7301@example.com\", \"payment_methods\": {\"credit_card_9513926\": {\"source\": \"credit_card\", \"id\": \"credit_card_9513926\", \"brand\": \"mastercard\", \"last_four\": \"2478\"}}, \"orders\": [\"#W6247578\", \"#W9711842\", \"#W4776164\", \"#W6679257\", \"#W2378156\"]}",
+      "id": "call_33e4e6f72807480d8215638fd4c9"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_0f79d23a735b44edb3e2ec0038ff",
+          "name": "get_item_details",
+          "arguments": {
+            "item_id": "7747408585"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"item_id\": \"7747408585\", \"options\": {\"compatibility\": \"Google Assistant\", \"color\": \"black\"}, \"available\": true, \"price\": 249.01}",
+      "id": "call_0f79d23a735b44edb3e2ec0038ff"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_58240f8aab2240a29ff2e688886b",
+          "name": "calculate",
+          "arguments": {
+            "expression": "262.47 - 249.01"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "13.46",
+      "id": "call_58240f8aab2240a29ff2e688886b"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello Yusuf,\n\nI can certainly help you complete your exchange for order **#W2378156**.\n\nHere are the details of the exchange:\n- **Item to return:** Smart Thermostat (Item ID: `4983901480`, Apple HomeKit compatible, Black) – Original Price: $262.47\n- **New item:** Smart Thermostat (Item ID: `7747408585`, Google Assistant compatible, Black) – New Price: $249.01\n- **Price Difference / Refund:** A refund of **$13.46** will be issued to your original payment method, Credit Card ending in **2478** (`credit_card_9513926`).\n\nBefore we proceed:\n1. Please confirm that these are all the items you wish to exchange.\n2. Please reply with **yes** to explicitly confirm that you would like me to process this exchange."
+    },
+    {
+      "role": "user",
+      "content": "1. Yes, these are all the items I wish to exchange.\n2. Yes, please process the exchange."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_32f0a395618d4d44b62f189c2417",
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W2378156",
+            "new_item_ids": [
+              "7747408585"
+            ],
+            "payment_method_id": "credit_card_9513926",
+            "item_ids": [
+              "4983901480"
+            ]
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W2378156\", \"user_id\": \"yusuf_rossi_9620\", \"address\": {\"address1\": \"763 Broadway\", \"address2\": \"Suite 135\", \"city\": \"Philadelphia\", \"country\": \"USA\", \"state\": \"PA\", \"zip\": \"19122\"}, \"items\": [{\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"4202497723\", \"price\": 342.81, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"blue\"}}, {\"name\": \"Vacuum Cleaner\", \"product_id\": \"1762337868\", \"item_id\": \"4602305039\", \"price\": 561.05, \"options\": {\"type\": \"robotic\", \"bagged/bagless\": \"bagged\", \"features\": \"cordless\"}}, {\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1151293680\", \"price\": 272.33, \"options\": {\"switch type\": \"linear\", \"backlight\": \"RGB\", \"size\": \"full size\"}}, {\"name\": \"Smart Thermostat\", \"product_id\": \"4896585277\", \"item_id\": \"4983901480\", \"price\": 262.47, \"options\": {\"compatibility\": \"Apple HomeKit\", \"color\": \"black\"}}, {\"name\": \"Smart Watch\", \"product_id\": \"6945232052\", \"item_id\": \"9408160950\", \"price\": 381.26, \"options\": {\"color\": \"gold\", \"band material\": \"leather\", \"display\": \"LCD\"}}], \"status\": \"exchange requested\", \"fulfillments\": [{\"tracking_id\": [\"843053632392\"], \"item_ids\": [\"4202497723\", \"4602305039\", \"1151293680\", \"4983901480\", \"9408160950\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1819.92, \"payment_method_id\": \"credit_card_9513926\"}], \"cancel_reason\": null, \"exchange_items\": [\"4983901480\"], \"exchange_new_items\": [\"7747408585\"], \"exchange_payment_method_id\": \"credit_card_9513926\", \"exchange_price_difference\": -13.46, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_32f0a395618d4d44b62f189c2417"
+    },
+    {
+      "role": "assistant",
+      "content": "Your exchange request has been successfully submitted!\n\n### Summary of Exchange:\n- **Order ID:** #W2378156\n- **Order Status:** Exchange Requested\n- **Item Exchanged:** Smart Thermostat (Item ID: `4983901480`)\n- **New Item:** Smart Thermostat (Item ID: `7747408585`, Black, Google Assistant compatible)\n- **Refund Amount:** $13.46 (refunded to your Mastercard ending in 2478)\n\nYou will receive an email shortly with instructions and a return label for sending back the original item. There is no need to place a new order for the replacement.\n\nPlease let me know if there is anything else I can assist you with!"
+    },
+    {
+      "role": "user",
+      "content": "Thank you so much for your help! That covers everything I needed. Have a great day! ###STOP###"
+    }
+  ]
+}

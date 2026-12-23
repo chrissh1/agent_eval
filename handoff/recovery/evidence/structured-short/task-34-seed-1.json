@@ -1,0 +1,119 @@
+{
+  "before_handoff": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hey there! Well, my company just dropped a bombshell on us—we're being dragged back into the office, so my grand plans for remote working and hiking in Seattle have officially been crushed. A bit stressed about it, honestly!\n\nI recently placed an order with three home office items and some hiking gear. Since I won't be setting up a home office at my parents' place anymore, is it possible to cancel just the office items and keep the hiking gear?"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm so sorry to hear about your company's policy change and the stress that comes with it! \n\nTo answer your question: we cannot cancel individual items from an order. An entire pending order can be cancelled, or items can be modified/exchanged for different options of the same product type, but items cannot be removed individually from a pending order. If the order has already been delivered, however, you can return specific items for a refund.\n\nTo check the status of your order and explore the best options for you, could you please provide your email address (or your first and last name, along with your billing/default zip code)? Also, if you have the order ID handy, that would be very helpful!"
+    },
+    {
+      "role": "user",
+      "content": "Ah, bummer, no partial cancellations then. In that case, let's just change the shipping address to my place in NYC, and I'll deal with returning the office stuff later when it arrives.\n\nI don't actually have an email address, but my name is Noah Patel, and my zip code in the Big Apple is 10108. I don't have the order ID handy, hopefully you can track it down with my name and zip!"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_f027c2819f4e40e89154073b307e",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Noah",
+            "zip": "10108",
+            "last_name": "Patel"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "noah_patel_6952",
+      "id": "call_f027c2819f4e40e89154073b307e"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_bf0a2c47df8049babf7e7cc757aa",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_patel_6952"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_patel_6952\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Patel\"}, \"address\": {\"address1\": \"224 Elm Street\", \"address2\": \"Suite 491\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10108\"}, \"email\": \"noah.patel1792@example.com\", \"payment_methods\": {\"paypal_3169710\": {\"source\": \"paypal\", \"id\": \"paypal_3169710\"}}, \"orders\": [\"#W1845024\", \"#W7043598\", \"#W6111398\"]}",
+      "id": "call_bf0a2c47df8049babf7e7cc757aa"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_ca1290f54dd84db5807ae9f042a2",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W1845024"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1845024\", \"user_id\": \"noah_patel_6952\", \"address\": {\"address1\": \"517 Lakeview Drive\", \"address2\": \"Suite 183\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98195\"}, \"items\": [{\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"3358616356\", \"price\": 197.33, \"options\": {\"size\": \"S\", \"color\": \"red\", \"ventilation\": \"low\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"7493556126\", \"price\": 346.97, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"black\"}}, {\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}, {\"name\": \"Hiking Boots\", \"product_id\": \"7363354090\", \"item_id\": \"8277474082\", \"price\": 236.57, \"options\": {\"size\": \"12\", \"material\": \"leather\", \"waterproof\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1527.24, \"payment_method_id\": \"paypal_3169710\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_ca1290f54dd84db5807ae9f042a2"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for providing your details, Noah! I found your account and located the pending order:\n\n- **Order ID:** #W1845024\n- **Items:** Mechanical Keyboard, Cycling Helmet, Headphones, Office Chair, and Hiking Boots\n- **Current Status:** Pending\n- **Current Shipping Address:** 517 Lakeview Drive, Suite 183, Seattle, WA 98195\n\nI can update the shipping address for this order to your default address on file in NYC:\n- **Address 1:** 224 Elm Street\n- **Address 2:** Suite 491\n- **City:** New York\n- **State:** NY\n- **Zip Code:** 10108\n- **Country:** USA\n\nCould you please confirm with a **\"yes\"** if you would like me to proceed with modifying the shipping address to this NYC address?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please go ahead and update it to that NYC address!"
+    }
+  ],
+  "handoff": "Goal: Update the shipping address for order #W1845024 to customer's NYC address\nImportant instructions: Customer plans to return home office items later after delivery; do not cancel items now\nConfirmed details: Customer confirmed update to: 224 Elm Street, Suite 491, New York, NY 10108, USA\nCompleted steps: Located user_id noah_patel_6952; Retrieved pending order #W1845024 details; Obtained customer confirmation to change shipping address\nRemaining actions: modify_pending_order_address({'city': 'New York', 'address2': 'Suite ",
+  "continuation": [
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_eead00b6c72740a199eab7650829",
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "address2": "Suite 491",
+            "city": "New York",
+            "order_id": "#W1845024",
+            "country": "USA",
+            "state": "NY",
+            "address1": "224 Elm Street",
+            "zip": "10108"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1845024\", \"user_id\": \"noah_patel_6952\", \"address\": {\"address1\": \"224 Elm Street\", \"address2\": \"Suite 491\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10108\"}, \"items\": [{\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"3358616356\", \"price\": 197.33, \"options\": {\"size\": \"S\", \"color\": \"red\", \"ventilation\": \"low\"}}, {\"name\": \"Headphones\", \"product_id\": \"6992792935\", \"item_id\": \"7493556126\", \"price\": 346.97, \"options\": {\"type\": \"over-ear\", \"connectivity\": \"wireless\", \"color\": \"black\"}}, {\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}, {\"name\": \"Hiking Boots\", \"product_id\": \"7363354090\", \"item_id\": \"8277474082\", \"price\": 236.57, \"options\": {\"size\": \"12\", \"material\": \"leather\", \"waterproof\": \"yes\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1527.24, \"payment_method_id\": \"paypal_3169710\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_eead00b6c72740a199eab7650829"
+    },
+    {
+      "role": "assistant",
+      "content": "The shipping address for order #W1845024 has been successfully updated to:\n\n**224 Elm Street, Suite 491, New York, NY 10108, USA**\n\nPlease let me know if you need assistance with anything else!"
+    },
+    {
+      "role": "user",
+      "content": "That's everything I needed help with today. Thanks a ton for making this painless! Have a great day! ###STOP###"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "handoff": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hello! I hope you're having a wonderful day. \n\nI recently placed an order, but I realized I made a mistake with the delivery address. It was set to be sent to my son in Washington DC, but he's actually coming back home, so I'd like to update the shipping destination to my default address saved on my profile. \n\nI also have a couple of small changes I'd like to make to the items in the order, if possible!"
+    },
+    {
+      "role": "assistant",
+      "content": "I would be happy to help you with updating the shipping address and modifying the items in your order! \n\nTo get started and locate your account, could you please provide your email address (or your first and last name along with your billing/default ZIP code)? If you also have the order ID handy, please share that as well."
+    },
+    {
+      "role": "user",
+      "content": "I don't quite remember the email address on file, but my name is Ivan Khan and my zip code is 28243. I unfortunately don't have the order ID right in front of me, but hopefully my name and zip code will pull up my account and the recent order!"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_ee3e964c1b754105a2c72f056aa3",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Ivan",
+            "zip": "28243",
+            "last_name": "Khan"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "ivan_khan_7475",
+      "id": "call_ee3e964c1b754105a2c72f056aa3"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_f85d592f386943beadf10f907b92",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "ivan_khan_7475"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"ivan_khan_7475\", \"name\": {\"first_name\": \"Ivan\", \"last_name\": \"Khan\"}, \"address\": {\"address1\": \"159 Hickory Lane\", \"address2\": \"Suite 995\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28243\"}, \"email\": \"ivan.khan6479@example.com\", \"payment_methods\": {\"gift_card_1711656\": {\"source\": \"gift_card\", \"id\": \"gift_card_1711656\", \"balance\": 62.0}, \"paypal_7729105\": {\"source\": \"paypal\", \"id\": \"paypal_7729105\"}}, \"orders\": [\"#W5270061\", \"#W7032009\", \"#W1519594\", \"#W5782623\"]}",
+      "id": "call_f85d592f386943beadf10f907b92"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_fd79db956f804e73b42f3b21bd39",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W5270061"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W5270061\", \"user_id\": \"ivan_khan_7475\", \"address\": {\"address1\": \"584 Sunset Drive\", \"address2\": \"Suite 270\", \"city\": \"Washington\", \"country\": \"USA\", \"state\": \"DC\", \"zip\": \"20353\"}, \"items\": [{\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"2492465580\", \"price\": 201.95, \"options\": {\"color\": \"navy\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}}, {\"name\": \"Indoor Security Camera\", \"product_id\": \"2985987096\", \"item_id\": \"5810561222\", \"price\": 274.98, \"options\": {\"resolution\": \"4K\", \"field of view\": \"130 degrees\", \"connectivity\": \"Wi-Fi\"}}, {\"name\": \"Desk Lamp\", \"product_id\": \"6817146515\", \"item_id\": \"7453605304\", \"price\": 150.01, \"options\": {\"color\": \"silver\", \"brightness\": \"low\", \"power source\": \"battery\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 626.94, \"payment_method_id\": \"gift_card_1711656\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_fd79db956f804e73b42f3b21bd39"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you, Mr. Khan! I've located your account and found your pending order **#W5270061**, currently set to ship to Washington, DC.\n\nYour default address on file is:\n- **Address:** 159 Hickory Lane, Suite 995, Charlotte, NC 28243, USA\n\nBefore we update the shipping address, could you please also let me know what changes you would like to make to the items in this order? (Please ensure you mention all items you wish to change, as item modifications on a pending order can only be performed once.)"
+    },
+    {
+      "role": "user",
+      "content": "Yes, that's the correct address in Charlotte! \n\nAs for the items, I'd like to adjust the desk lamp so that it's in black. And for the backpack, I would like it to be a medium size and made of polyester material instead. If there are multiple colors to pick from for that backpack, I prefer grey. \n\nThank you so much!"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_1b9c37af82e9480e88559c130ada",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "6817146515"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"name\": \"Desk Lamp\", \"product_id\": \"6817146515\", \"variants\": {\"9083642334\": {\"item_id\": \"9083642334\", \"options\": {\"color\": \"white\", \"brightness\": \"high\", \"power source\": \"USB\"}, \"available\": true, \"price\": 164.28}, \"4385534692\": {\"item_id\": \"4385534692\", \"options\": {\"color\": \"white\", \"brightness\": \"high\", \"power source\": \"AC adapter\"}, \"available\": false, \"price\": 138.07}, \"7624783998\": {\"item_id\": \"7624783998\", \"options\": {\"color\": \"black\", \"brightness\": \"high\", \"power source\": \"AC adapter\"}, \"available\": true, \"price\": 154.17}, \"1270145486\": {\"item_id\": \"1270145486\", \"options\": {\"color\": \"white\", \"brightness\": \"high\", \"power source\": \"battery\"}, \"available\": false, \"price\": 144.07}, \"5320792178\": {\"item_id\": \"5320792178\", \"options\": {\"color\": \"black\", \"brightness\": \"medium\", \"power source\": \"AC adapter\"}, \"available\": true, \"price\": 135.24}, \"5370728469\": {\"item_id\": \"5370728469\", \"options\": {\"color\": \"silver\", \"brightness\": \"medium\", \"power source\": \"USB\"}, \"available\": true, \"price\": 164.97}, \"6805564527\": {\"item_id\": \"6805564527\", \"options\": {\"color\": \"black\", \"brightness\": \"medium\", \"power source\": \"USB\"}, \"available\": true, \"price\": 158.41}, \"1569765161\": {\"item_id\": \"1569765161\", \"options\": {\"color\": \"silver\", \"brightness\": \"low\", \"power source\": \"AC adapter\"}, \"available\": true, \"price\": 143.02}, \"7453605304\": {\"item_id\": \"7453605304\", \"options\": {\"color\": \"silver\", \"brightness\": \"low\", \"power source\": \"battery\"}, \"available\": true, \"price\": 150.01}, \"9190635437\": {\"item_id\": \"9190635437\", \"options\": {\"color\": \"black\", \"brightness\": \"low\", \"power source\": \"USB\"}, \"available\": true, \"price\": 153.23}, \"4447749792\": {\"item_id\": \"4447749792\", \"options\": {\"color\": \"white\", \"brightness\": \"medium\", \"power source\": \"AC adapter\"}, \"available\": false, \"price\": 139.8}, \"8384507844\": {\"item_id\": \"8384507844\", \"options\": {\"color\": \"white\", \"brightness\": \"medium\", \"power source\": \"USB\"}, \"available\": false, \"price\": 137.94}}}",
+      "id": "call_1b9c37af82e9480e88559c130ada"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_45c71a8aaaab420facfd1fa9736e",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "2524789262"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"variants\": {\"3928046918\": {\"item_id\": \"3928046918\", \"options\": {\"color\": \"black\", \"size\": \"large\", \"material\": \"nylon\", \"compartment\": \"camera\"}, \"available\": true, \"price\": 198.0}, \"7251508981\": {\"item_id\": \"7251508981\", \"options\": {\"color\": \"green\", \"size\": \"small\", \"material\": \"leather\", \"compartment\": \"camera\"}, \"available\": true, \"price\": 212.04}, \"5726859009\": {\"item_id\": \"5726859009\", \"options\": {\"color\": \"grey\", \"size\": \"large\", \"material\": \"nylon\", \"compartment\": \"hydration\"}, \"available\": true, \"price\": 200.48}, \"3557711149\": {\"item_id\": \"3557711149\", \"options\": {\"color\": \"green\", \"size\": \"small\", \"material\": \"polyester\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 205.35}, \"6309044598\": {\"item_id\": \"6309044598\", \"options\": {\"color\": \"grey\", \"size\": \"large\", \"material\": \"polyester\", \"compartment\": \"hydration\"}, \"available\": true, \"price\": 218.59}, \"8030558068\": {\"item_id\": \"8030558068\", \"options\": {\"color\": \"black\", \"size\": \"medium\", \"material\": \"nylon\", \"compartment\": \"hydration\"}, \"available\": false, \"price\": 186.78}, \"8054888773\": {\"item_id\": \"8054888773\", \"options\": {\"color\": \"grey\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 206.03}, \"7824298782\": {\"item_id\": \"7824298782\", \"options\": {\"color\": \"black\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}, \"available\": false, \"price\": 200.38}, \"2492465580\": {\"item_id\": \"2492465580\", \"options\": {\"color\": \"navy\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}, \"available\": false, \"price\": 201.95}, \"9851293632\": {\"item_id\": \"9851293632\", \"options\": {\"color\": \"green\", \"size\": \"small\", \"material\": \"polyester\", \"compartment\": \"camera\"}, \"available\": true, \"price\": 193.38}, \"4947717507\": {\"item_id\": \"4947717507\", \"options\": {\"color\": \"green\", \"size\": \"medium\", \"material\": \"leather\", \"compartment\": \"camera\"}, \"available\": false, \"price\": 218.04}, \"6906307980\": {\"item_id\": \"6906307980\", \"options\": {\"color\": \"black\", \"size\": \"large\", \"material\": \"polyester\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 202.39}, \"5917587651\": {\"item_id\": \"5917587651\", \"options\": {\"color\": \"grey\", \"size\": \"medium\", \"material\": \"polyester\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 212.79}, \"8084436579\": {\"item_id\": \"8084436579\", \"options\": {\"color\": \"navy\", \"size\": \"large\", \"material\": \"polyester\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 219.43}}}",
+      "id": "call_45c71a8aaaab420facfd1fa9736e"
+    },
+    {
+      "role": "assistant",
+      "content": "For the **Backpack**, there is an exact match available:\n- **Item ID 5917587651**: Grey, Medium, Polyester, Laptop compartment ($212.79)\n\nFor the **Desk Lamp**, your current lamp is low brightness with battery power ($150.01). However, none of the black lamps have battery power. Here are the available options for the black Desk Lamp:\n1. **Item ID 5320792178**: Medium brightness, AC adapter power ($135.24)\n2. **Item ID 7624783998**: High brightness, AC adapter power ($154.17)\n3. **Item ID 9190635437**: Low brightness, USB power ($153.23)\n4. **Item ID 6805564527**: Medium brightness, USB power ($158.41)\n\nCould you please let me know which black Desk Lamp option you would prefer? \n\nAlso, should we update your order's shipping address to your Charlotte address first?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please go ahead and update the shipping address to my Charlotte address! \n\nAs for the lamp, let's go with option 1: the medium brightness with AC adapter power (Item ID 5320792178). And the grey medium polyester backpack sounds perfect!"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_b88f1eff77bc43e58b886c619d60",
+          "name": "calculate",
+          "arguments": {
+            "expression": "(212.79 - 201.95) + (135.24 - 150.01)"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "-3.93",
+      "id": "call_b88f1eff77bc43e58b886c619d60"
+    },
+    {
+      "role": "assistant",
+      "content": "To ensure everything is accurate, let's proceed step-by-step:\n\n### Step 1: Update Shipping Address\nWe will update the shipping address for order **#W5270061** to:\n- **Address Line 1:** 159 Hickory Lane\n- **Address Line 2:** Suite 995\n- **City:** Charlotte\n- **State:** NC\n- **Zip Code:** 28243\n- **Country:** USA\n\nDo you confirm you want to proceed with updating the shipping address? Please reply **yes** to confirm."
+    },
+    {
+      "role": "user",
+      "content": "Yes, I confirm!"
+    }
+  ],
+  "continuation": [
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_c7f2c5878f8e4f4388dcf883ef83",
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "zip": "28243",
+            "address2": "Suite 995",
+            "country": "USA",
+            "state": "NC",
+            "order_id": "#W5270061",
+            "address1": "159 Hickory Lane",
+            "city": "Charlotte"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W5270061\", \"user_id\": \"ivan_khan_7475\", \"address\": {\"address1\": \"159 Hickory Lane\", \"address2\": \"Suite 995\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28243\"}, \"items\": [{\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"2492465580\", \"price\": 201.95, \"options\": {\"color\": \"navy\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}}, {\"name\": \"Indoor Security Camera\", \"product_id\": \"2985987096\", \"item_id\": \"5810561222\", \"price\": 274.98, \"options\": {\"resolution\": \"4K\", \"field of view\": \"130 degrees\", \"connectivity\": \"Wi-Fi\"}}, {\"name\": \"Desk Lamp\", \"product_id\": \"6817146515\", \"item_id\": \"7453605304\", \"price\": 150.01, \"options\": {\"color\": \"silver\", \"brightness\": \"low\", \"power source\": \"battery\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 626.94, \"payment_method_id\": \"gift_card_1711656\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_c7f2c5878f8e4f4388dcf883ef83"
+    },
+    {
+      "role": "assistant",
+      "content": "The shipping address for order **#W5270061** has been successfully updated to your Charlotte address!\n\n---\n\n### Step 2: Modify Order Items\n\nNow, let's review the details for modifying your items:\n\n1. **Backpack:**\n   - **Current:** Item ID `2492465580` (Navy, Small, Nylon) – $201.95\n   - **New:** Item ID `5917587651` (Grey, Medium, Polyester) – $212.79\n   - *Difference:* +$10.84\n\n2. **Desk Lamp:**\n   - **Current:** Item ID `7453605304` (Silver, Low brightness, Battery) – $150.01\n   - **New:** Item ID `5320792178` (Black, Medium brightness, AC adapter) – $135.24\n   - *Difference:* -$14.77\n\n- **Net Price Difference:** A refund of **$3.93** to you.\n- **Refund Payment Method:** Your original payment method, Gift Card `gift_card_1711656` (or PayPal `paypal_7729105` if preferred). By default, we will refund this back to your Gift Card.\n\n*Important Note:* Items in a pending order can only be modified **once**. Once modified, no further changes or cancellations can be made to this order. Please confirm that these are all the items you wish to change.\n\nCould you please confirm if you would like to proceed with this item modification by replying **yes**?"
+    },
+    {
+      "role": "user",
+      "content": "Actually, I've changed my mind! Let's leave the desk lamp as it originally was, and only modify the backpack. \n\nSince the backpack will cost a bit more, please use PayPal for the payment method instead. Could you set it up to just modify the backpack using PayPal?"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_9f047f544f054cfcb75785c8f6d5",
+          "name": "calculate",
+          "arguments": {
+            "expression": "212.79 - 201.95"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "10.84",
+      "id": "call_9f047f544f054cfcb75785c8f6d5"
+    },
+    {
+      "role": "assistant",
+      "content": "Certainly! Here are the updated details for modifying only the backpack:\n\n- **Order ID:** #W5270061\n- **Item to Modify:**\n  - **Current Item:** Item ID `2492465580` (Backpack - Navy, Small, Nylon) – $201.95\n  - **New Item:** Item ID `5917587651` (Backpack - Grey, Medium, Polyester, Laptop compartment) – $212.79\n- **Desk Lamp:** Remains unchanged.\n- **Price Difference to Charge:** **$10.84**\n- **Payment Method for Difference:** PayPal (`paypal_7729105`)\n\n*Reminder:* This item modification can only be performed **once** on a pending order. After this action, the order items cannot be modified or cancelled again. Please confirm that this is all the items you wish to change.\n\nDo you confirm and wish to proceed with this modification? Please reply **yes** to confirm."
+    },
+    {
+      "role": "user",
+      "content": "Yes, I confirm!"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_fd7875d1a0cc444b9746f32d299b",
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "item_ids": [
+              "2492465580"
+            ],
+            "order_id": "#W5270061",
+            "new_item_ids": [
+              "5917587651"
+            ],
+            "payment_method_id": "paypal_7729105"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W5270061\", \"user_id\": \"ivan_khan_7475\", \"address\": {\"address1\": \"159 Hickory Lane\", \"address2\": \"Suite 995\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28243\"}, \"items\": [{\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"5917587651\", \"price\": 212.79, \"options\": {\"color\": \"grey\", \"size\": \"medium\", \"material\": \"polyester\", \"compartment\": \"laptop\"}}, {\"name\": \"Indoor Security Camera\", \"product_id\": \"2985987096\", \"item_id\": \"5810561222\", \"price\": 274.98, \"options\": {\"resolution\": \"4K\", \"field of view\": \"130 degrees\", \"connectivity\": \"Wi-Fi\"}}, {\"name\": \"Desk Lamp\", \"product_id\": \"6817146515\", \"item_id\": \"7453605304\", \"price\": 150.01, \"options\": {\"color\": \"silver\", \"brightness\": \"low\", \"power source\": \"battery\"}}], \"status\": \"pending (item modified)\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 626.94, \"payment_method_id\": \"gift_card_1711656\"}, {\"transaction_type\": \"payment\", \"amount\": 10.840000000000003, \"payment_method_id\": \"paypal_7729105\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_fd7875d1a0cc444b9746f32d299b"
+    },
+    {
+      "role": "assistant",
+      "content": "The backpack in your order **#W5270061** has been successfully updated!\n\n### Summary of Changes:\n- **Order ID:** #W5270061\n- **Shipping Address:** 159 Hickory Lane, Suite 995, Charlotte, NC 28243, USA\n- **Modified Item:** Grey Medium Polyester Backpack (Item ID: `5917587651`)\n- **Unchanged Items:** \n  - Indoor Security Camera (Item ID: `5810561222`)\n  - Silver Desk Lamp (Item ID: `7453605304`)\n- **Payment Method for Difference:** Charged $10.84 to your PayPal account (`paypal_7729105`)\n\nIs there anything else I can assist you with today, Mr. Khan?"
+    },
+    {
+      "role": "user",
+      "content": "Everything looks wonderful! Thank you so much for your help. Have a great day! ###STOP###"
+    }
+  ]
+}

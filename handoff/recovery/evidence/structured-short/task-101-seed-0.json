@@ -1,0 +1,379 @@
+{
+  "before_handoff": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi. I need to make some changes to a couple of orders I placed recently."
+    },
+    {
+      "role": "assistant",
+      "content": "I'd be happy to help you with your orders! To get started, could you please provide your email address, or your first name, last name, and zip code so I can locate your account?"
+    },
+    {
+      "role": "user",
+      "content": "I don't remember my email. My name is Noah Ito and my zip code is 98187."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_d3bf765b8aa04dee937a1126a4bf",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "zip": "98187",
+            "first_name": "Noah",
+            "last_name": "Ito"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "noah_ito_3850",
+      "id": "call_d3bf765b8aa04dee937a1126a4bf"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_e6cc64162a3c45c3a3d35d8a4869",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_ito_3850"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_ito_3850\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Ito\"}, \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"email\": \"noah.ito4296@example.com\", \"payment_methods\": {\"credit_card_1620755\": {\"source\": \"credit_card\", \"id\": \"credit_card_1620755\", \"brand\": \"mastercard\", \"last_four\": \"1065\"}}, \"orders\": [\"#W3445693\", \"#W4219264\", \"#W6729841\"]}",
+      "id": "call_e6cc64162a3c45c3a3d35d8a4869"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you, Noah! I've located your account. \n\nWhich orders would you like to make changes to, and what would you like to update?"
+    },
+    {
+      "role": "user",
+      "content": "First, I just placed an order with two watches. I need to change the shipping address on that one."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_56ae1532b2754599bbfcfa8fda5a",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W3445693"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W3445693\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"144 Lakeview Drive\", \"address2\": \"Suite 925\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10228\"}, \"items\": [{\"name\": \"Sneakers\", \"product_id\": \"7471004230\", \"item_id\": \"6477915553\", \"price\": 186.45, \"options\": {\"size\": \"6\", \"color\": \"black\", \"material\": \"synthetic\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"2206116040\", \"price\": 209.91, \"options\": {\"size\": \"L\", \"color\": \"blue\", \"ventilation\": \"high\"}}, {\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"6341716129\", \"price\": 523.31, \"options\": {\"room size\": \"large\", \"filter type\": \"HEPA\", \"features\": \"smart sensors\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"870596657470\"], \"item_ids\": [\"6477915553\", \"2206116040\", \"6341716129\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 919.67, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_56ae1532b2754599bbfcfa8fda5a"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_ac6e29f2bbae4bbbb6c31db9e262",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4219264"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4219264\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"items\": [{\"name\": \"Jigsaw Puzzle\", \"product_id\": \"1808611083\", \"item_id\": \"7869640094\", \"price\": 47.59, \"options\": {\"pieces\": \"2000\", \"theme\": \"animals\", \"difficulty level\": \"expert\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"8886009523\", \"price\": 1944.02, \"options\": {\"strap material\": \"silicone\", \"dial color\": \"blue\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"9112290483\", \"price\": 1925.16, \"options\": {\"strap material\": \"metal\", \"dial color\": \"blue\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 3916.77, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_ac6e29f2bbae4bbbb6c31db9e262"
+    },
+    {
+      "role": "assistant",
+      "content": "I found your order with the two wristwatches: **Order #W4219264**, which is currently pending.\n\nWhat new shipping address would you like to set for this order? Please provide the street address, suite/apartment (if any), city, state, and zip code."
+    },
+    {
+      "role": "user",
+      "content": "Use my New York address. It's the same address listed on my other order, so you can pull it from there."
+    },
+    {
+      "role": "assistant",
+      "content": "I have pulled your New York address from your other order (#W3445693):\n\n- **Address Line 1:** 144 Lakeview Drive\n- **Address Line 2:** Suite 925\n- **City:** New York\n- **State:** NY\n- **Zip Code:** 10228\n- **Country:** USA\n\nBefore I proceed, please confirm: Do you want to update the shipping address for pending **Order #W4219264** to this address? (Please reply **yes** or **no** to proceed.)"
+    },
+    {
+      "role": "user",
+      "content": "Yes."
+    }
+  ],
+  "handoff": "Goal: Change shipping address for order #W4219264 and assist with further order changes\nImportant instructions: Customer wants to use their NY address from order #W3445693; assist with remaining changes to couple of recent orders\nConfirmed details: Customer confirmed updating shipping address for pending order #W4219264 to NY address\nCompleted steps: Identified user Noah Ito (noah_ito_3850); Located order #W4219264 containing two watches; Retrieved NY address from order #W3445693; Obtained customer confirmation\nRemaining actions: modify_pending_order_address({'order",
+  "continuation": [
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_fc6fd24336d24f62a3354b7893cb",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W3445693"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W3445693\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"144 Lakeview Drive\", \"address2\": \"Suite 925\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10228\"}, \"items\": [{\"name\": \"Sneakers\", \"product_id\": \"7471004230\", \"item_id\": \"6477915553\", \"price\": 186.45, \"options\": {\"size\": \"6\", \"color\": \"black\", \"material\": \"synthetic\"}}, {\"name\": \"Cycling Helmet\", \"product_id\": \"7765186836\", \"item_id\": \"2206116040\", \"price\": 209.91, \"options\": {\"size\": \"L\", \"color\": \"blue\", \"ventilation\": \"high\"}}, {\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"6341716129\", \"price\": 523.31, \"options\": {\"room size\": \"large\", \"filter type\": \"HEPA\", \"features\": \"smart sensors\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"870596657470\"], \"item_ids\": [\"6477915553\", \"2206116040\", \"6341716129\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 919.67, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_fc6fd24336d24f62a3354b7893cb"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_f3dbfa3bb0e5444d90509c8786a1",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4219264"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4219264\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"items\": [{\"name\": \"Jigsaw Puzzle\", \"product_id\": \"1808611083\", \"item_id\": \"7869640094\", \"price\": 47.59, \"options\": {\"pieces\": \"2000\", \"theme\": \"animals\", \"difficulty level\": \"expert\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"8886009523\", \"price\": 1944.02, \"options\": {\"strap material\": \"silicone\", \"dial color\": \"blue\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"9112290483\", \"price\": 1925.16, \"options\": {\"strap material\": \"metal\", \"dial color\": \"blue\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 3916.77, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_f3dbfa3bb0e5444d90509c8786a1"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_6d5cc856caf043c4b22879090389",
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "zip": "10228",
+            "country": "USA",
+            "order_id": "#W4219264",
+            "address1": "144 Lakeview Drive",
+            "city": "New York",
+            "address2": "Suite 925",
+            "state": "NY"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4219264\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"144 Lakeview Drive\", \"address2\": \"Suite 925\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10228\"}, \"items\": [{\"name\": \"Jigsaw Puzzle\", \"product_id\": \"1808611083\", \"item_id\": \"7869640094\", \"price\": 47.59, \"options\": {\"pieces\": \"2000\", \"theme\": \"animals\", \"difficulty level\": \"expert\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"8886009523\", \"price\": 1944.02, \"options\": {\"strap material\": \"silicone\", \"dial color\": \"blue\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"9112290483\", \"price\": 1925.16, \"options\": {\"strap material\": \"metal\", \"dial color\": \"blue\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 3916.77, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_6d5cc856caf043c4b22879090389"
+    },
+    {
+      "role": "assistant",
+      "content": "The shipping address for order **#W4219264** has been successfully updated to:\n\n**144 Lakeview Drive, Suite 925, New York, NY 10228**\n\nHow can I assist you with the remaining changes to your recent orders?"
+    },
+    {
+      "role": "user",
+      "content": "On that same watch order, I also want to modify the silicone watch to a metal one. If there are multiple colors available, I prefer white."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_0996debce9bc4cb5be06fa233be0",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "6066914160"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"variants\": {\"4510078629\": {\"item_id\": \"4510078629\", \"options\": {\"strap material\": \"metal\", \"dial color\": \"black\"}, \"available\": true, \"price\": 2127.62}, \"2226219750\": {\"item_id\": \"2226219750\", \"options\": {\"strap material\": \"silicone\", \"dial color\": \"white\"}, \"available\": true, \"price\": 2009.03}, \"9949163720\": {\"item_id\": \"9949163720\", \"options\": {\"strap material\": \"leather\", \"dial color\": \"black\"}, \"available\": true, \"price\": 1908.15}, \"8886009523\": {\"item_id\": \"8886009523\", \"options\": {\"strap material\": \"silicone\", \"dial color\": \"blue\"}, \"available\": true, \"price\": 1944.02}, \"1355937109\": {\"item_id\": \"1355937109\", \"options\": {\"strap material\": \"leather\", \"dial color\": \"white\"}, \"available\": true, \"price\": 1985.3}, \"1994478369\": {\"item_id\": \"1994478369\", \"options\": {\"strap material\": \"silicone\", \"dial color\": \"black\"}, \"available\": true, \"price\": 2025.51}, \"2407258246\": {\"item_id\": \"2407258246\", \"options\": {\"strap material\": \"metal\", \"dial color\": \"white\"}, \"available\": true, \"price\": 1822.82}, \"9112290483\": {\"item_id\": \"9112290483\", \"options\": {\"strap material\": \"metal\", \"dial color\": \"blue\"}, \"available\": false, \"price\": 1925.16}}}",
+      "id": "call_0996debce9bc4cb5be06fa233be0"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_36b1b68be6e945d78b6afc2212bc",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "noah_ito_3850"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"noah_ito_3850\", \"name\": {\"first_name\": \"Noah\", \"last_name\": \"Ito\"}, \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"email\": \"noah.ito4296@example.com\", \"payment_methods\": {\"credit_card_1620755\": {\"source\": \"credit_card\", \"id\": \"credit_card_1620755\", \"brand\": \"mastercard\", \"last_four\": \"1065\"}}, \"orders\": [\"#W3445693\", \"#W4219264\", \"#W6729841\"]}",
+      "id": "call_36b1b68be6e945d78b6afc2212bc"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_14ca39fa36a7468cacca0f763e7b",
+          "name": "calculate",
+          "arguments": {
+            "expression": "1944.02 - 1822.82"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "121.2",
+      "id": "call_14ca39fa36a7468cacca0f763e7b"
+    },
+    {
+      "role": "assistant",
+      "content": "We can modify the wristwatch in order **#W4219264** for you. Here are the details:\n\n- **Original Item:** Wristwatch (Blue dial, Silicone strap, Item ID: `8886009523`) – $1,944.02\n- **New Item:** Wristwatch (White dial, Metal strap, Item ID: `2407258246`) – $1,822.82\n- **Price Difference:** Refund of **$121.20** to your Mastercard ending in 1065 (`credit_card_1620755`)\n\n**Important Note:** Modifying order items can only be done once per order. Once modified, the order can no longer be modified or cancelled. Please confirm that you have provided all items you wish to change on this order.\n\nWould you like to proceed with this modification? (Please reply with \"yes\" to confirm)"
+    },
+    {
+      "role": "user",
+      "content": "Yes."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_37238e8af28946e2a027ef3f400d",
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "item_ids": [
+              "8886009523"
+            ],
+            "new_item_ids": [
+              "2407258246"
+            ],
+            "order_id": "#W4219264",
+            "payment_method_id": "credit_card_1620755"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4219264\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"144 Lakeview Drive\", \"address2\": \"Suite 925\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10228\"}, \"items\": [{\"name\": \"Jigsaw Puzzle\", \"product_id\": \"1808611083\", \"item_id\": \"7869640094\", \"price\": 47.59, \"options\": {\"pieces\": \"2000\", \"theme\": \"animals\", \"difficulty level\": \"expert\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"2407258246\", \"price\": 1822.82, \"options\": {\"strap material\": \"metal\", \"dial color\": \"white\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"9112290483\", \"price\": 1925.16, \"options\": {\"strap material\": \"metal\", \"dial color\": \"blue\"}}], \"status\": \"pending (item modified)\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 3916.77, \"payment_method_id\": \"credit_card_1620755\"}, {\"transaction_type\": \"refund\", \"amount\": 121.20000000000005, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_37238e8af28946e2a027ef3f400d"
+    },
+    {
+      "role": "assistant",
+      "content": "The item in order **#W4219264** has been successfully updated:\n\n- **Updated Item:** Wristwatch (White dial, Metal strap, Item ID: `2407258246`)\n- **Refund:** $121.20 has been refunded to your Mastercard ending in 1065 (refunds typically process in 5–7 business days).\n\nHow can I assist you with the remaining changes to your other orders?"
+    },
+    {
+      "role": "user",
+      "content": "Now for my other order. I have an order with an air purifier along with a speaker. I want to change the air purifier to a large size and night mode, but still with a HEPA filter."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_ed48b70e48eb4677a3c291e32832",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W6729841"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W6729841\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"3076708684\", \"price\": 535.97, \"options\": {\"room size\": \"medium\", \"filter type\": \"HEPA\", \"features\": \"quiet operation\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 829.43, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_ed48b70e48eb4677a3c291e32832"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_bd3d137c5b96437c82530e73af3b",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "3821016478"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"variants\": {\"8302289002\": {\"item_id\": \"8302289002\", \"options\": {\"room size\": \"large\", \"filter type\": \"HEPA\", \"features\": \"night mode\"}, \"available\": true, \"price\": 547.55}, \"3676786561\": {\"item_id\": \"3676786561\", \"options\": {\"room size\": \"small\", \"filter type\": \"HEPA\", \"features\": \"quiet operation\"}, \"available\": true, \"price\": 502.7}, \"5669664287\": {\"item_id\": \"5669664287\", \"options\": {\"room size\": \"small\", \"filter type\": \"ionic\", \"features\": \"quiet operation\"}, \"available\": true, \"price\": 543.68}, \"6341716129\": {\"item_id\": \"6341716129\", \"options\": {\"room size\": \"large\", \"filter type\": \"HEPA\", \"features\": \"smart sensors\"}, \"available\": false, \"price\": 523.31}, \"4035304400\": {\"item_id\": \"4035304400\", \"options\": {\"room size\": \"medium\", \"filter type\": \"HEPA\", \"features\": \"smart sensors\"}, \"available\": false, \"price\": 504.19}, \"5826601160\": {\"item_id\": \"5826601160\", \"options\": {\"room size\": \"medium\", \"filter type\": \"carbon\", \"features\": \"night mode\"}, \"available\": false, \"price\": 506.15}, \"3076708684\": {\"item_id\": \"3076708684\", \"options\": {\"room size\": \"medium\", \"filter type\": \"HEPA\", \"features\": \"quiet operation\"}, \"available\": true, \"price\": 535.97}, \"7166996157\": {\"item_id\": \"7166996157\", \"options\": {\"room size\": \"small\", \"filter type\": \"HEPA\", \"features\": \"night mode\"}, \"available\": true, \"price\": 518.31}, \"1327854740\": {\"item_id\": \"1327854740\", \"options\": {\"room size\": \"medium\", \"filter type\": \"HEPA\", \"features\": \"night mode\"}, \"available\": true, \"price\": 492.65}, \"9534205511\": {\"item_id\": \"9534205511\", \"options\": {\"room size\": \"large\", \"filter type\": \"ionic\", \"features\": \"smart sensors\"}, \"available\": true, \"price\": 473.43}, \"9375701158\": {\"item_id\": \"9375701158\", \"options\": {\"room size\": \"medium\", \"filter type\": \"carbon\", \"features\": \"quiet operation\"}, \"available\": true, \"price\": 489.5}}}",
+      "id": "call_bd3d137c5b96437c82530e73af3b"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_a2dd5ce8372b4829a057f9da91d5",
+          "name": "calculate",
+          "arguments": {
+            "expression": "547.55 - 535.97"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "11.58",
+      "id": "call_a2dd5ce8372b4829a057f9da91d5"
+    },
+    {
+      "role": "assistant",
+      "content": "I located your pending order **#W6729841**. \n\nHere are the details for the requested modification:\n\n- **Original Item:** Air Purifier (HEPA filter, Medium room size, Quiet operation, Item ID: `3076708684`) – $535.97\n- **New Item:** Air Purifier (HEPA filter, Large room size, Night mode, Item ID: `8302289002`) – $547.55\n- **Price Difference:** Additional charge of **$11.58** to your Mastercard ending in 1065 (`credit_card_1620755`)\n\n**Important Note:** Modifying order items can only be done once per order. Once modified, the order can no longer be modified or cancelled. Please make sure that you have provided all items you wish to modify in this order.\n\nWould you like to proceed with this modification? (Please reply with \"yes\" to confirm)"
+    },
+    {
+      "role": "user",
+      "content": "Yes."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_fb97436f1d324643b86d72c16e7f",
+          "name": "modify_pending_order_items",
+          "arguments": {
+            "order_id": "#W6729841",
+            "payment_method_id": "credit_card_1620755",
+            "new_item_ids": [
+              "8302289002"
+            ],
+            "item_ids": [
+              "3076708684"
+            ]
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W6729841\", \"user_id\": \"noah_ito_3850\", \"address\": {\"address1\": \"619 Broadway\", \"address2\": \"Suite 484\", \"city\": \"Seattle\", \"country\": \"USA\", \"state\": \"WA\", \"zip\": \"98187\"}, \"items\": [{\"name\": \"Bluetooth Speaker\", \"product_id\": \"4768869376\", \"item_id\": \"5855700373\", \"price\": 293.46, \"options\": {\"color\": \"black\", \"battery life\": \"10 hours\", \"water resistance\": \"yes\"}}, {\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"8302289002\", \"price\": 547.55, \"options\": {\"room size\": \"large\", \"filter type\": \"HEPA\", \"features\": \"night mode\"}}], \"status\": \"pending (item modified)\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 829.43, \"payment_method_id\": \"credit_card_1620755\"}, {\"transaction_type\": \"payment\", \"amount\": 11.579999999999927, \"payment_method_id\": \"credit_card_1620755\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_fb97436f1d324643b86d72c16e7f"
+    },
+    {
+      "role": "assistant",
+      "content": "The item in order **#W6729841** has been successfully updated:\n\n- **Updated Item:** Air Purifier (HEPA filter, Large room size, Night mode, Item ID: `8302289002`)\n- **Payment:** An additional charge of $11.58 has been billed to your Mastercard ending in 1065.\n\nIs there anything else I can assist you with today?"
+    },
+    {
+      "role": "user",
+      "content": "That's everything. Thank you. ###STOP###"
+    }
+  ]
+}
